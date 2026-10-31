@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Magic Town – אנגלית בכיף</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#bfe8ff;--bg2:#fff1d6;--surface:#ffffff;--surface2:#f6f0ff;--ink:#2b2350;--soft:#6c628f;--line:#e4daf5;
+--pink:#ff5fa2;--pinkD:#d93f82;--sun:#ffc23d;--sunD:#e09c0b;--mint:#12b886;--mintD:#0c8f68;--grape:#7b5cff;--grapeD:#5a3ee0;
+--road:#f6dcab;--roadline:#ffffff;--goodBg:#e3fbf1;--badBg:#fff4dc;--mintBg:#dcfaee;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg1:#1b1846;--bg2:#2f2565;--surface:#2b2659;--surface2:#37306d;--ink:#f7f3ff;--soft:#c2b8ea;--line:#4a4288;--road:#4f478d;--roadline:#7a70c4;--goodBg:#173f3a;--badBg:#44371c;--mintBg:#1b4a3f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#1b1846;--bg2:#2f2565;--surface:#2b2659;--surface2:#37306d;--ink:#f7f3ff;--soft:#c2b8ea;--line:#4a4288;--road:#4f478d;--roadline:#7a70c4;--goodBg:#173f3a;--badBg:#44371c;--mintBg:#1b4a3f;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{background:var(--bg2);scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;overflow-x:clip;font-family:'Fredoka','Varela Round','Rubik',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.5;color:var(--ink);background:var(--bg2) linear-gradient(180deg,var(--bg1) 0,var(--bg2) 1100px) no-repeat;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--grape);outline-offset:3px}
+.app{max-width:680px;margin:0 auto;padding:0 16px 48px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px}
+.me{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:999px;padding:5px 6px;padding-inline-end:14px;box-shadow:0 4px 0 var(--line);font-weight:600;max-width:52%}
+.me .me-face{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font-size:24px;flex:none}
+.me b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips{display:flex;gap:8px;align-items:center}
+.chip{background:var(--surface);border-radius:999px;padding:8px 13px;font-weight:600;box-shadow:0 4px 0 var(--line);white-space:nowrap;line-height:1.2}
+.chip.icon{padding:8px 10px}
+.bump{animation:bump .55s}
+@keyframes bump{35%{transform:scale(1.3)}}
+
+.screen{display:none}
+.screen.on{display:block;animation:in .3s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+
+/* chunky buttons */
+.btn{--c:var(--grape);--cd:var(--grapeD);display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--c);color:#fff;font-weight:700;font-size:18px;padding:13px 24px;border-radius:20px;box-shadow:0 6px 0 var(--cd);transition:transform .08s,box-shadow .08s;min-height:54px}
+.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 var(--cd)}
+.btn:disabled{opacity:.4}
+.btn.pink{--c:var(--pink);--cd:var(--pinkD)}
+.btn.mint{--c:var(--mint);--cd:var(--mintD)}
+.btn.sun{--c:var(--sun);--cd:var(--sunD);color:#4a3200}
+.btn.ghost{--c:var(--surface);--cd:var(--line);color:var(--ink)}
+.btn.wide{width:100%}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:600;padding:8px 14px;background:var(--surface);border-radius:999px;box-shadow:0 4px 0 var(--line)}
+
+/* welcome */
+.welcome{text-align:center;padding-top:18px}
+.welcome h2{font-size:26px;margin:18px 0 8px}
+.name-in{width:min(320px,100%);font-size:24px;text-align:center;padding:12px 16px;border-radius:20px;border:3px solid var(--line);background:var(--surface);color:var(--ink)}
+.avs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px auto 24px;max-width:420px}
+.av{width:62px;height:62px;font-size:36px;border-radius:20px;background:var(--surface);box-shadow:0 5px 0 var(--line);border:3px solid transparent;transition:transform .1s}
+.av.on{border-color:var(--grape);background:var(--surface2);transform:scale(1.08)}
+
+/* hero */
+.hero{text-align:center;padding:8px 0 0}
+.wordmark{font-size:clamp(50px,14vw,80px);font-weight:700;line-height:1;margin:4px 0 0;letter-spacing:-1px;direction:ltr}
+.wordmark span{display:inline-block;color:var(--k);transform:rotate(var(--rot));text-shadow:0 5px 0 rgba(43,35,80,.14);animation:drop .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 70ms)}
+.wordmark .gap{width:.28em}
+@keyframes drop{from{transform:translateY(-50px) rotate(var(--rot));opacity:0}}
+.tagline{margin:6px 0 0;color:var(--soft);font-weight:500}
+.mascot{display:flex;align-items:flex-end;gap:10px;margin:18px auto 4px;max-width:460px}
+.mascot .m{font-size:48px;line-height:1;animation:hover 3s ease-in-out infinite;flex:none}
+@keyframes hover{50%{transform:translateY(-8px) rotate(-6deg)}}
+.bubble{background:var(--surface);padding:12px 16px;border-radius:22px 22px 6px 22px;box-shadow:0 4px 0 var(--line);font-weight:500;flex:1;text-align:start}
+
+/* adventure map */
+.map-wrap{display:flex;justify-content:center;margin-top:6px;overflow:hidden}@media (max-width:359px){.map{zoom:.86}}
+.map{position:relative;width:320px;flex:none}
+.map svg{position:absolute;inset:0;pointer-events:none}
+.stop{position:absolute;transform:translate(-50%,-42px);display:flex;flex-direction:column;align-items:center;width:150px}
+.stop.exam{transform:translate(-50%,-54px)}
+.disc{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:42px;line-height:1;background:var(--c);box-shadow:0 7px 0 var(--cd),inset 0 -6px 0 rgba(0,0,0,.1),inset 0 6px 0 rgba(255,255,255,.3);transition:transform .1s,box-shadow .1s;position:relative}
+.stop:active .disc{transform:translateY(4px);box-shadow:0 3px 0 var(--cd)}
+.stop.exam .disc{width:108px;height:108px;font-size:58px}
+.stop.done .disc::after{content:'✓';position:absolute;top:-4px;right:-4px;width:30px;height:30px;border-radius:50%;background:var(--mint);color:#fff;font-size:18px;font-weight:700;display:grid;place-items:center;border:3px solid var(--surface)}
+.stop.next .disc{animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 7px 0 var(--cd),0 0 0 0 rgba(255,194,61,.8)}100%{box-shadow:0 7px 0 var(--cd),0 0 0 22px rgba(255,194,61,0)}}
+.lbl{margin-top:12px;background:var(--surface);border-radius:14px;padding:3px 10px 5px;box-shadow:0 3px 0 var(--line);font-size:14px;font-weight:600;line-height:1.25;white-space:nowrap;text-align:center}
+.lbl small{display:block;font-weight:500;color:var(--soft);font-size:12px}
+.stars{display:block;letter-spacing:2px}
+.stars i{font-style:normal;color:var(--line);font-size:15px}
+.stars i.on{color:var(--sun)}
+.me-marker{position:absolute;font-size:42px;line-height:1;transform:translate(-50%,-50%);animation:hop 1.1s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 4px 2px rgba(0,0,0,.18))}
+@keyframes hop{50%{transform:translate(-50%,-75%)}}
+.deco{position:absolute;transform:translate(-50%,-50%);font-size:30px;line-height:1;pointer-events:none}
+
+/* unit screen */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}
+.banner{display:flex;align-items:center;gap:16px;background:var(--surface);border-radius:28px;padding:16px 18px;box-shadow:0 6px 0 var(--line)}
+.banner .be{font-size:54px;width:84px;height:84px;border-radius:24px;display:grid;place-items:center;background:var(--uc);flex:none}
+.banner h2{margin:0;font-size:28px;line-height:1.15}
+.banner h2.ltr{text-align:right}.banner p{margin:2px 0 0;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.step{background:var(--surface);border-radius:22px;padding:14px 6px 10px;box-shadow:0 5px 0 var(--line);text-align:center;position:relative;border:3px solid transparent;transition:transform .08s}
+.step:active{transform:translateY(3px)}
+.step.cur{border-color:var(--grape)}
+.step .se{font-size:34px;display:block;line-height:1.1}
+.step b{display:block;font-size:16px;margin-top:4px}
+.step small{color:var(--soft);font-size:13px;display:block;line-height:1.3}
+.step .num{position:absolute;top:-10px;right:-6px;width:28px;height:28px;border-radius:50%;background:var(--grape);color:#fff;font-size:14px;display:grid;place-items:center;font-weight:700;border:3px solid var(--surface)}
+.step.done .num{background:var(--mint)}
+.act{margin-top:22px}
+.act-hint{text-align:center;color:var(--soft);margin:0 0 12px;font-weight:500}
+
+/* flashcards */
+.flash-area{display:flex;flex-direction:column;align-items:center;gap:18px}
+.flash{width:min(340px,100%);aspect-ratio:4/3;perspective:1100px;display:block}
+.flash .inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
+.flash.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:4px solid var(--line);padding:12px}
+.face.back{transform:rotateY(180deg);background:var(--grape);border-color:var(--grapeD);color:#fff}
+.fe{font-size:66px;line-height:1.1}
+.face b{font-size:clamp(28px,8vw,40px);line-height:1.15}
+.face small{opacity:.75;font-size:15px}
+.flash-nav{display:flex;align-items:center;gap:14px}
+.round-btn{width:58px;height:58px;border-radius:50%;background:var(--surface);box-shadow:0 5px 0 var(--line);font-size:26px;font-weight:700;flex:none}
+.round-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.round-btn:disabled{opacity:.35}
+.round-btn.go{background:var(--grape);color:#fff;box-shadow:0 5px 0 var(--grapeD)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:170px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);transition:transform .2s}
+.dots i.seen{background:var(--pink)}
+.dots i.cur{background:var(--grape);transform:scale(1.35)}
+
+/* memory match */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:460px;margin:0 auto}
+@media (max-width:330px){.mgrid{grid-template-columns:repeat(3,1fr)}}
+.mt{aspect-ratio:1;border-radius:18px;background:var(--grape);box-shadow:0 5px 0 var(--grapeD);color:#fff;font-size:30px;display:grid;place-items:center;padding:4px}
+.mt .mf{display:none;font-size:13px;font-weight:600;line-height:1.2;word-break:break-word}
+.mt .mf .e{display:block;font-size:22px;margin-bottom:2px}
+.mt.up{background:var(--surface);color:var(--ink);box-shadow:0 5px 0 var(--line);animation:pop .25s}
+.mt.up .mf{display:block}.mt.up .mb{display:none}
+.mt.got{background:var(--mintBg);box-shadow:0 5px 0 var(--mint)}
+.mt.got .mf{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.12)}}
+
+.done-box{text-align:center;background:var(--surface);border-radius:28px;padding:24px 18px;box-shadow:0 6px 0 var(--line)}
+.done-box .big{font-size:64px;line-height:1.1}
+.done-box h3{font-size:24px;margin:8px 0 4px}
+.done-box p{margin:0 0 16px;color:var(--soft)}
+
+/* quiz */
+.qtop{display:flex;align-items:center;gap:12px;margin:10px 0 16px}
+.x{width:46px;height:46px;border-radius:50%;background:var(--surface);box-shadow:0 4px 0 var(--line);font-size:20px;flex:none}
+.track{flex:1;margin:0 16px;height:20px;background:var(--surface);border-radius:999px;position:relative;box-shadow:inset 0 3px 0 var(--line)}
+.track .fill{position:absolute;top:0;bottom:0;right:0;width:0;background:linear-gradient(270deg,var(--pink),var(--sun));border-radius:999px;transition:width .45s}
+.track .runner{position:absolute;top:50%;right:0;transform:translate(50%,-58%);font-size:30px;line-height:1;transition:right .45s}
+.goal{font-size:26px;flex:none}
+.combo{position:fixed;top:calc(env(safe-area-inset-top,0px) + 70px);left:50%;transform:translateX(-50%);z-index:30;background:var(--pink);color:#fff;font-weight:700;padding:8px 18px;border-radius:999px;box-shadow:0 5px 0 var(--pinkD);animation:comboIn .9s ease both;pointer-events:none;white-space:nowrap}
+@keyframes comboIn{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}
+.qcard{background:var(--surface);border-radius:30px;padding:20px;box-shadow:0 8px 0 var(--line)}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qtype{font-size:14px;font-weight:600;background:var(--surface2);padding:5px 12px;border-radius:999px;color:var(--soft)}
+.sayq{font-size:15px;font-weight:600;background:var(--surface2);padding:6px 12px;border-radius:999px}
+.qtext{font-size:clamp(22px,5.6vw,30px);font-weight:600;line-height:1.3;margin:14px 0 18px;text-align:start}
+.story{background:var(--surface2);border-radius:20px;padding:14px 16px;font-size:18px;line-height:1.75;margin:14px 0 0;text-align:left;direction:ltr;border-left:6px solid var(--pink)}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;background:var(--surface);border:3px solid var(--line);border-radius:20px;padding:12px 14px;font-size:20px;font-weight:600;box-shadow:0 5px 0 var(--line);min-height:62px;text-align:start;transition:transform .08s}
+.opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.opt .k{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--surface2);font-size:20px;flex:none}
+.opt.right{border-color:var(--mint);background:var(--mintBg);box-shadow:0 5px 0 var(--mint)}
+.opt.tried{opacity:.4;text-decoration:line-through;border-style:dashed;box-shadow:none}
+.shake{animation:shake .42s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.slots{min-height:66px;border:3px dashed var(--line);border-radius:20px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;direction:ltr;margin-bottom:14px;align-items:center}
+.slots .ph{color:var(--soft);direction:rtl;width:100%;text-align:center}
+.bank{display:flex;flex-wrap:wrap;gap:10px;direction:ltr;justify-content:center}
+.wd{background:var(--surface);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:14px;padding:9px 14px;font-size:20px;font-weight:600}
+.wd:disabled{opacity:.2;box-shadow:none}
+.slots .wd{background:var(--grape);color:#fff;border-color:var(--grapeD);box-shadow:0 4px 0 var(--grapeD)}
+.tin{width:100%;font-size:26px;padding:14px 18px;border-radius:20px;border:3px solid var(--line);background:var(--surface2);direction:ltr;text-align:left;color:var(--ink)}
+.tin:focus{border-color:var(--grape);outline:none}
+.qfoot{margin-top:18px}
+.quiz-pad{height:0;transition:height .3s}
+.sheet-open .quiz-pad{height:52vh}
+
+/* feedback sheet */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;pointer-events:none}
+.sheet-card{pointer-events:auto;width:min(680px,100%);max-height:84vh;overflow:auto;border-radius:30px 30px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .38s cubic-bezier(.2,1.1,.4,1);box-shadow:0 -8px 30px rgba(43,35,80,.18)}
+.sheet.open .sheet-card{transform:none}
+.sheet-card.good{background:var(--goodBg);border-top:6px solid var(--mint)}
+.sheet-card.bad{background:var(--badBg);border-top:6px solid var(--sun)}
+.sh-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sh-emoji{font-size:46px;line-height:1}
+.sh-head b{font-size:26px;display:block;line-height:1.15}
+.sh-head small{color:var(--soft);font-size:15px}
+.sh-pic svg{display:block;width:100%;height:auto;max-height:30vh;border-radius:20px}
+.sh-pic.small svg{max-height:20vh}
+.sh-say{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 8px;padding:10px 14px;border-radius:16px;background:var(--surface);font-size:19px;font-weight:600;box-shadow:0 4px 0 var(--line);direction:ltr;text-align:left}
+.sh-why{margin:8px 0 16px;font-size:17px}
+.sh-row{display:flex;gap:10px;flex-wrap:wrap}
+.sh-row .btn{flex:1 1 140px}
+
+/* finish */
+.finish{text-align:center;background:var(--surface);border-radius:32px;padding:26px 20px;box-shadow:0 8px 0 var(--line);margin-top:12px}
+.fbig{font-size:78px;line-height:1.1}
+.finish h2{font-size:30px;margin:6px 0 4px}
+.fstars{display:flex;justify-content:center;gap:10px;font-size:56px;line-height:1;margin:10px 0}
+.fstars span{color:var(--line);animation:starIn .5s cubic-bezier(.3,1.8,.5,1) both}
+.fstars span.on{color:var(--sun);text-shadow:0 4px 0 var(--sunD)}
+@keyframes starIn{from{transform:scale(0) rotate(-90deg)}}
+.earn{display:inline-block;background:var(--sun);color:#4a3200;font-weight:700;padding:6px 18px;border-radius:999px;margin:6px 0 12px;font-size:19px}
+.fstats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:4px 0 14px}
+.review{text-align:start;background:var(--surface2);border-radius:20px;padding:14px 16px;margin:0 0 18px}
+.review b{display:block;margin-bottom:6px}
+.review p{margin:6px 0;direction:ltr;text-align:left}
+.review p span{color:var(--mint);font-weight:700}
+.frow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.frow .btn{flex:1 1 160px}
+
+/* speed */
+.sp-top{display:flex;gap:10px;align-items:center;margin:10px 0}
+.sp-bar{flex:1;height:16px;background:var(--surface);border-radius:999px;overflow:hidden;box-shadow:inset 0 3px 0 var(--line)}
+.sp-bar i{display:block;height:100%;background:linear-gradient(270deg,var(--mint),var(--sun),var(--pink));width:100%;margin-inline-start:0}
+.sp-word{font-size:clamp(44px,13vw,70px);font-weight:700;text-align:center;direction:ltr;margin:26px 0 6px;line-height:1.1}
+.sp-q{text-align:center;color:var(--soft);margin:0 0 20px}
+.sp-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sp-opt{background:var(--surface);border:3px solid var(--line);border-radius:22px;box-shadow:0 5px 0 var(--line);padding:16px 8px;font-size:21px;font-weight:600;min-height:76px}
+.sp-opt.ok{background:var(--mintBg);border-color:var(--mint);box-shadow:0 5px 0 var(--mint)}
+.sp-opt.no{border-color:var(--pink);opacity:.6}
+
+/* stickers */
+.shop-head{text-align:center;margin:10px 0 18px}
+.shop-head h2{font-size:30px;margin:4px 0}
+.shop-head p{margin:0;color:var(--soft)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px}
+.stk{background:var(--surface);border-radius:22px;padding:12px 6px 10px;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid transparent}
+.stk .se{font-size:46px;line-height:1.15;filter:grayscale(1);opacity:.3}
+.stk.own .se{filter:none;opacity:1}
+.stk.can{border-color:var(--sun)}
+.stk b{font-size:14px;direction:ltr}
+.stk small{font-size:13px;color:var(--soft);font-weight:600}
+.stk.can small{color:var(--sunD)}
+
+/* modal + toast + confetti */
+.modal{position:fixed;inset:0;background:rgba(20,10,50,.5);display:grid;place-items:center;z-index:60;padding:16px}
+.dialog{background:var(--surface);border-radius:28px;padding:22px;width:min(440px,100%);max-height:90vh;overflow:auto;text-align:center}
+.dialog h3{margin:0 0 12px;font-size:24px}
+.dialog .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.bk{width:100%;margin-top:12px;font:13px/1.4 ui-monospace,Menlo,monospace;direction:ltr;border-radius:14px;border:2px solid var(--line);background:var(--surface2);color:var(--ink);padding:10px;height:84px;resize:none}
+.bk-note{font-size:14px;color:var(--soft);margin:16px 0 0}
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--surface);padding:10px 18px;border-radius:999px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.2);animation:in .25s both;max-width:92vw;text-align:center}
+#fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:80}.conf{position:absolute;top:-40px;pointer-events:none;animation:fall 2.3s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),112vh) rotate(var(--r))}}
+.character-animate,.bounce-visual{animation:bob 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.foot{text-align:center;color:var(--soft);font-size:13px;margin-top:30px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <button class="me" id="meBtn" aria-label="הפרופיל וההגדרות שלי"><span class="me-face" id="meFace">🦋</span><b id="meName">Magic Town</b></button>
+  <div class="chips">
+    <button class="chip" id="shopChip" aria-label="אלבום המדבקות">🎁</button>
+    <span class="chip" id="starChip" aria-label="כוכבים">⭐ 0</span>
+    <button class="chip icon" id="soundBtn" aria-label="צלילים">🔊</button>
+  </div>
+</header>
+
+<main>
+<section id="welcome" class="screen">
+  <div class="welcome">
+    <div class="wordmark" id="wm1"></div>
+    <p class="tagline">עיר קסומה שבה לומדים אנגלית ומשחקים</p>
+    <div class="mascot"><span class="m">🦋</span><div class="bubble">היי! אני לולו, הפרפרית שתלווה אותך בעיר. בואי נכיר!</div></div>
+    <h2>איך קוראים לך?</h2>
+    <input class="name-in" id="nameIn" maxlength="14" placeholder="השם שלך" autocomplete="off">
+    <h2>בחרי דמות</h2>
+    <div class="avs" id="avPick"></div>
+    <button class="btn pink" id="goBtn">יוצאות לדרך! 🚀</button>
+  </div>
+</section>
+
+<section id="home" class="screen">
+  <div class="hero">
+    <div class="wordmark" id="wm2"></div>
+    <div class="mascot"><span class="m">🦋</span><div class="bubble" id="homeBubble"></div></div>
+  </div>
+  <div class="map-wrap"><div class="map" id="map"></div></div>
+  <p class="foot">מותאם ל־Click 3, יחידה 2. ההתקדמות נשמרת במכשיר הזה.</p>
+</section>
+
+<section id="unit" class="screen">
+  <div class="bar"><button class="pill" data-home>→ לעיר</button><span class="pill" id="unitNum"></span></div>
+  <div class="banner"><span class="be" id="uEmoji"></span><div><h2 class="ltr" id="uName"></h2><p id="uDesc"></p></div></div>
+  <div class="steps" id="steps"></div>
+  <div class="act" id="act"></div>
+</section>
+
+<section id="quiz" class="screen">
+  <div class="qtop">
+    <button class="x" id="quizX" aria-label="יציאה מהמשימה">✕</button>
+    <div class="track"><div class="fill" id="qFill"></div><span class="runner" id="qRunner">🦋</span></div>
+    <span class="goal" id="qGoal">🏁</span>
+  </div>
+  <div class="qcard" id="qCard">
+    <div class="qhead"><span class="qtype" id="qType"></span><button class="sayq" id="sayQ">🔊 הקשיבי</button></div>
+    <div id="qStory"></div>
+    <div class="qtext" id="qText" dir="auto"></div>
+    <div id="qArea"></div>
+    <div class="qfoot" id="qFoot"><button class="btn wide" id="checkBtn" disabled>בדיקה ✨</button></div>
+  </div>
+  <div class="quiz-pad"></div>
+</section>
+
+<section id="speed" class="screen">
+  <div class="bar"><button class="pill" id="speedX">→ לעיר</button><span class="pill" id="spPts">⚡ 0</span></div>
+  <div id="spGame">
+    <div class="sp-top"><span class="pill" id="spTime">60</span><div class="sp-bar"><i id="spBar"></i></div></div>
+    <div class="sp-word" id="spWord"></div>
+    <p class="sp-q">מה זה בעברית? מהר!</p>
+    <div class="sp-opts" id="spOpts"></div>
+  </div>
+  <div id="spEnd" hidden></div>
+</section>
+
+<section id="shop" class="screen">
+  <div class="bar"><button class="pill" data-home>→ לעיר</button><span class="pill" id="shopStars">⭐ 0</span></div>
+  <div class="shop-head"><h2>אלבום המדבקות 🎁</h2><p>קני מדבקות בכוכבים שאספת. הקישי על מדבקה שלך כדי לשמוע את השם באנגלית.</p></div>
+  <div class="sgrid" id="sgrid"></div>
+</section>
+
+<section id="finish" class="screen"><div class="finish" id="finBox"></div></section>
+</main>
+</div>
+
+<div class="sheet" id="sheet" aria-live="polite"></div>
+<div class="modal" id="settings" hidden role="dialog" aria-modal="true" aria-label="הפרופיל שלי">
+  <div class="dialog">
+    <h3>הפרופיל שלי</h3>
+    <input class="name-in" id="setName" maxlength="14" placeholder="השם שלך">
+    <div class="avs" id="setAv"></div>
+    <div class="row"><button class="btn ghost" id="setSound">🔊 צלילים: פועלים</button></div>
+    <div class="row"><button class="btn mint" id="setSave">שמירה</button><button class="btn ghost" id="setReset">איפוס התקדמות</button></div>
+    <p class="bk-note">גיבוי: שומרים את הקוד בפתקים, ואם ההתקדמות נמחקת מדביקים אותו בחזרה.</p>
+    <div class="row"><button class="btn ghost" id="setBackup">📋 העתקת קוד גיבוי</button><button class="btn ghost" id="setRestore">♻️ שחזור</button></div>
+    <textarea class="bk" id="bkBox" hidden aria-label="קוד גיבוי"></textarea>
+  </div>
+</div>
+<div id="fx"></div>
+
+<script>
+(function(){'use strict';
+const units=[
+{id:'jobs',name:'Family & Jobs',he:'משפחה ומקצועות',emoji:'👩‍⚕️',color:'#ffebf1',desc:'מי עובד איפה? וגם אוצר מילים למשפחה.',v:[['policeman','שוטר'],['doctor','רופא/ה'],['nurse','אח/ות'],['fireman','כבאי'],['teacher','מורה'],['shopkeeper','מוכר/ת'],['vet','וטרינר/ית'],['driver','נהג/ת'],['grandma','סבתא'],['brother','אח']],ex:[['My mother is a doctor.','אמא שלי רופאה.'],['She works at a clinic.','היא עובדת במרפאה.']],q:[
+['Where does a nurse work?','At a hospital',['At a hospital','At a cinema','At a mall'],'אחיות עובדות בבתי חולים ובמרפאות.'],['Who teaches children?','A teacher',['A teacher','A driver','A vet'],'Teacher = מורה.'],['My dad drives a bus. He is a ...','driver',['driver','policeman','doctor'],'Driver = נהג.'],['Who helps sick animals?','A vet',['A vet','A clown','A shopkeeper'],'Vet = וטרינר.'],['A fireman works at a ...','fire station',['fire station','school','bookshop'],'כבאי עובד בתחנת כיבוי אש.'],['Which word means סבתא?','grandma',['grandma','brother','sister'],'Grandma = סבתא.'],['Who works at a school?','A teacher',['A teacher','A nurse','A policeman'],'Teacher works at a school.'],['My sister is a nurse. She works at a ...','hospital',['hospital','cinema','park'],'Nurse = אחות.'],{t:'build',q:'סדרי את המילים למשפט נכון: אמא שלי מורה.',a:'My mom is a teacher.',words:['teacher.','is','mom','a','My'],why:'סדר המשפט: My mom is a teacher.'},{t:'type',q:'Complete: My grandpa is a ______. He drives a taxi.',a:'driver',why:'Driver = נהג.'}]},
+{id:'places',name:'Places in Town',he:'מקומות בעיר',emoji:'🏙️',color:'#e7f5ff',desc:'נבקר בבית ספר, קולנוע, פארק ועוד.',v:[['hospital','בית חולים'],['clinic','מרפאה'],['park','פארק'],['school','בית ספר'],['mall','קניון'],['supermarket','סופרמרקט'],['cinema','קולנוע'],['fire station','תחנת כיבוי'],['police station','תחנת משטרה'],['bus stop','תחנת אוטובוס'],['kiosk','קיוסק']],ex:[['Where is the cinema?','איפה הקולנוע?'],['The cinema is next to the mall.','הקולנוע ליד הקניון.']],q:[
+['Where can you watch a movie?','cinema',['cinema','hospital','school'],'Cinema = קולנוע.'],['Where do you buy food for the week?','supermarket',['supermarket','police station','clinic'],'Supermarket = סופרמרקט.'],['You are waiting for a bus. Where are you?','At the bus stop',['At the bus stop','At the cinema','At the park'],'Bus stop = תחנת אוטובוס.'],['Which place has doctors and nurses?','hospital',['hospital','bookshop','mall'],'Hospital = בית חולים.'],['Where can children play outside?','park',['park','fire station','clinic'],'Park = פארק.'],['A policeman works at a police ...','station',['station','store','school'],'Police station = תחנת משטרה.'],['I want to see a film. I go to the ...','cinema',['cinema','park','hospital'],'Film = סרט, cinema = קולנוע.'],['Where can you buy a book?','bookshop',['bookshop','bus stop','clinic'],'Bookshop = חנות ספרים.'],{t:'type',q:'Complete: A teacher works at a ______.',a:'school',why:'School = בית ספר.'},{t:'build',q:'סדרי את המילים: הפארק ליד בית הספר.',a:'The park is next to the school.',words:['school.','the','to','next','is','park','The'],why:'Next to = ליד.'}]},
+{id:'transport',name:'Transportation',he:'כלי תחבורה',emoji:'🚎',color:'#e8f8f1',desc:'באוטובוס, ברכבת או אולי באופניים?',v:[['bike','אופניים'],['car','מכונית'],['bus','אוטובוס'],['van','ואן/מסחרית'],['truck','משאית'],['boat','סירה'],['train','רכבת'],['plane','מטוס'],['helicopter','מסוק'],['taxi','מונית'],['ambulance','אמבולנס']],ex:[['How do you go to school?','איך את מגיעה לבית הספר?'],['I go to school by bike.','אני מגיעה לבית הספר באופניים.'],['I walk to school.','אני הולכת ברגל לבית הספר.']],q:[
+['Which vehicle flies in the sky?','plane',['plane','boat','van'],'Plane = מטוס.'],['Which vehicle travels on water?','boat',['boat','truck','bike'],'Boat = סירה.'],['Which one travels on rails?','train',['train','taxi','bus'],'Train = רכבת.'],['Which vehicle has two wheels?','bike',['bike','truck','van'],'Bike = אופניים.'],['How do you go to school?','I go by bus.',['I go by bus.','I am ten.','At a school.'],'How = איך.'],['I go to school ___ car.','by',['by','on','at'],'אומרים by car.'],['Which one takes sick people to hospital?','ambulance',['ambulance','plane','boat'],'Ambulance = אמבולנס.'],['Which sentence is correct?','I walk to school.',['I walk to school.','I by walk to school.','I go by walk.'],'כשאנחנו הולכים ברגל אומרים I walk.'],{t:'build',q:'סדרי את המילים: אני מגיעה לבית הספר באוטובוס.',a:'I go to school by bus.',words:['bus.','to','by','go','school','I'],why:'I go to school by bus.'},{t:'type',q:'Complete: I go to school by ______. (רכבת)',a:'train',why:'Train = רכבת.'}]},
+{id:'position',name:'Where Is It?',he:'מילות מיקום',emoji:'📍',color:'#fff2db',desc:'ליד, מתחת, מאחורי ומלפנים.',v:[['in','בתוך'],['on','על'],['under','מתחת'],['behind','מאחורי'],['in front of','לפני / בחזית'],['next to','ליד'],['left','שמאל'],['right','ימין']],ex:[['The cat is under the desk.','החתול מתחת לשולחן.'],['The bus stop is next to the mall.','תחנת האוטובוס ליד הקניון.']],q:[
+['The ball is under the table. Where is it?','under',['under','on','next to'],'Under = מתחת.'],['The park is next to the school. What does next to mean?','ליד',['ליד','בתוך','מאחורי'],'Next to = ליד.'],['The book is on the desk. Which word means על?','on',['on','in','behind'],'On = על.'],['The cat is behind the box. Where is it?','behind',['behind','in front of','under'],'Behind = מאחורי.'],['The bicycle is in front of the school.','in front of',['in front of','behind','under'],'In front of = בחזית.'],['Which word means בתוך?','in',['in','on','under'],'In = בתוך.'],['The supermarket is _____ to the cinema.','next',['next','left','behind'],'Next to = ליד.'],['Which word means מאחורי?','behind',['behind','on','right'],'Behind = מאחורי.'],{t:'type',q:'Complete: The dog is _____ the car. (מתחת)',a:'under',why:'Under = מתחת.'},{t:'build',q:'סדרי את המילים: הקולנוע ליד הפארק.',a:'The cinema is next to the park.',words:['the','park.','next','cinema','to','The','is'],why:'The cinema is next to the park.'}]},
+{id:'navigator',name:'City Navigator',he:'ניווט בעיר',emoji:'🗺️',color:'#eee9ff',desc:'איך מגיעים? נלמד ימינה ושמאלה.',v:[['turn left','פני שמאלה'],['turn right','פני ימינה'],['go to','לכי אל'],['left','שמאל'],['right','ימין'],['where','איפה'],['park','פארק'],['supermarket','סופרמרקט']],ex:[['Where is the police station?','איפה תחנת המשטרה?'],['Go to the school. Then turn right.','לכי לבית הספר. אחר כך פני ימינה.']],q:[
+['Turn left. Which arrow is correct?','⬅️',['⬅️','➡️','⬇️'],'Left = שמאל.'],['Turn right. Which arrow is correct?','➡️',['➡️','⬅️','⬆️'],'Right = ימין.'],['Which sentence gives directions?','Go to the park. Then turn left.',['Go to the park. Then turn left.','My mom is a doctor.','I like books.'],'Directions = הוראות דרך.'],['The cinema is next to the mall. Where is it?','Next to the mall',['Next to the mall','Under the mall','In the hospital'],'Next to = ליד.'],['Go to the school. Turn right. What do you do?','פונים ימינה',['פונים ימינה','פונים שמאלה','מחכים לאוטובוס'],'Turn right = לפנות ימינה.'],['Which word means שמאלה?','left',['left','right','behind'],'Left = שמאל.'],['Where is the supermarket?','It is behind the school.',['It is behind the school.','I am nine.','By bike.'],'לשאלה Where עונים על מקום.'],{t:'type',q:'Complete: Turn ______ at the corner. (שמאלה)',a:'left',why:'Turn left = פני שמאלה.'},{t:'build',q:'סדרי את ההוראה: פני ימינה.',a:'Turn right.',words:['right.','Turn'],why:'Turn right.'}]},
+{id:'shopping',name:'Shopping Day',he:'חנויות ומודעות',emoji:'🛍️',color:'#ffeaf0',desc:'נקרא מודעות ונמצא את הפרטים החשובים.',v:[['mall','קניון'],['clothes shop','חנות בגדים'],['bookshop','חנות ספרים'],['jeans','ג׳ינס'],['sweater','סוודר'],['T-shirt','חולצת טי'],['hat','כובע'],['snack bar','מזנון'],['open','פתוח'],['free','חינם']],ex:[['When can we go to the mall?','מתי אפשר ללכת לקניון?'],['On Sunday at 3:30.','ביום ראשון בשעה 3:30.']],q:[
+['Where can you buy jeans?','clothes shop',['clothes shop','clinic','police station'],'Clothes shop = חנות בגדים.'],['Where can you buy books?','bookshop',['bookshop','hospital','bus stop'],'Bookshop = חנות ספרים.'],['Where can you buy a sandwich?','snack bar',['snack bar','school','fire station'],'Snack bar = מזנון.'],['AD: Buy one hat and get one free. What is free?','A second hat',['A second hat','A bus ticket','A book'],'Get one free = אחד חינם.'],['AD: The bookshop opens on Monday at 9:00. When?','Monday at 9:00',['Monday at 9:00','Sunday at 3:00','Friday at 8:00'],'שאלת When בודקת זמן.'],['AD: Red T-shirts and blue jeans. What can you buy?','Blue jeans',['Blue jeans','Green hats','Yellow bikes'],'חפשי במודעה את שם הפריט והצבע שלו.'],['AD: New mall! Open on Tuesday. Where is the event?','At the mall',['At the mall','At the zoo','At the school'],'Where = איפה.'],['Which word means סוודר?','sweater',['sweater','jeans','hat'],'Sweater = סוודר.'],{t:'type',q:'Complete: I want to buy a new ______. (כובע)',a:'hat',why:'Hat = כובע.'},{t:'build',q:'סדרי את המילים: אנחנו יכולים ללכת לקניון.',a:'We can go to the mall.',words:['mall.','go','the','to','can','We'],why:'We can go to the mall.'}]},
+{id:'days',name:'Days of the Week',he:'ימות השבוע',emoji:'📅',color:'#e5f5f6',desc:'שבעת הימים ומשפטים עם on.',v:[['Sunday','יום ראשון'],['Monday','יום שני'],['Tuesday','יום שלישי'],['Wednesday','יום רביעי'],['Thursday','יום חמישי'],['Friday','יום שישי'],['Saturday','יום שבת'],['on','ב־ (עם יום)']],ex:[['We go to the park on Friday.','אנחנו הולכים לפארק ביום שישי.'],['My English test is on Thursday.','המבחן שלי באנגלית ביום חמישי.']],q:[
+['Which day comes after Monday?','Tuesday',['Tuesday','Sunday','Thursday'],'אחרי Monday מגיע Tuesday.'],['Which day comes before Friday?','Thursday',['Thursday','Saturday','Tuesday'],'לפני Friday מגיע Thursday.'],['What is יום ראשון in English?','Sunday',['Sunday','Saturday','Monday'],'Sunday = יום ראשון.'],['Which day comes after Wednesday?','Thursday',['Thursday','Tuesday','Sunday'],'Wednesday → Thursday.'],['We play on _____. (יום שישי)','Friday',['Friday','Monday','Sunday'],'Friday = יום שישי.'],['How many days are there in a week?','Seven',['Seven','Five','Ten'],'בשבוע יש שבעה ימים.'],['Choose the correct sentence.','I go to the park on Sunday.',['I go to the park on Sunday.','I go to the park in Sunday.','I go to the park at Sunday.'],'לפני יום בשבוע משתמשים ב־on.'],['Which word means יום רביעי?','Wednesday',['Wednesday','Tuesday','Thursday'],'Wednesday = יום רביעי.'],{t:'type',q:'Complete: Sunday, Monday, ______, Wednesday.',a:'Tuesday',why:'Tuesday = יום שלישי.'},{t:'build',q:'סדרי את המילים: אני משחקת ביום שבת.',a:'I play on Saturday.',words:['Saturday.','on','play','I'],why:'I play on Saturday.'}]},
+{id:'wh',name:'WH Questions',he:'מילות שאלה',emoji:'❔',color:'#f2e8ff',desc:'Who, What, Where, When וגם How.',v:[['Who','מי'],['What','מה'],['Where','איפה'],['When','מתי'],['How','איך'],['Why','למה'],['Which','איזה']],ex:[['Who is she? She is my sister.','מי היא? היא אחותי.'],['Where is the mall? Next to the school.','איפה הקניון? ליד בית הספר.'],['When can we meet? On Sunday.','מתי ניפגש? ביום ראשון.']],q:[
+['_____ is your teacher? Mrs. Cohen.','Who',['Who','Where','When'],'Who = מי.'],['_____ is the bus stop? Next to the mall.','Where',['Where','Who','When'],'Where = איפה.'],['_____ do you go to school? By bike.','How',['How','What','Who'],'How = איך.'],['_____ can we meet? On Sunday.','When',['When','Where','How'],'When = מתי.'],['_____ do you want? A new hat.','What',['What','Who','Where'],'What = מה.'],['_____ is she happy? Because it is her birthday.','Why',['Why','When','Who'],'Why = למה.'],['_____ works at a clinic? A nurse.','Who',['Who','How','Where'],'Who = מי.'],['_____ do you want to buy? The red shirt.','Which',['Which','Where','When'],'Which = איזה.'],['_____ does a fireman work? At the fire station.','Where',['Where','What','Who'],'Where = איפה.'],{t:'type',q:'Complete: ______ is your birthday? In December.',a:'When',why:'When = מתי.'},{t:'build',q:'סדרי את השאלה: איפה הפארק?',a:'Where is the park?',words:['park?','the','is','Where'],why:'Where is the park?'}]},
+{id:'reading',name:'Reading Detectives',he:'בלשיות הקריאה',emoji:'📖',color:'#fff1dc',desc:'סיפורים קצרים, הבנה וחשיבה באנגלית.',v:[['lost','איבד/ה'],['glasses','משקפיים'],['find','למצוא'],['behind','מאחורי'],['balloon','בלון'],['help','לעזור'],['park','פארק'],['shop','חנות']],ex:[['Maya looks for her glasses.','מאיה מחפשת את המשקפיים שלה.'],['The glasses are in her bag.','המשקפיים בתיק שלה.']],q:[
+{t:'story',story:'On Sunday, Ella goes to the park with her brother. They see a red balloon behind a tree. A little boy is sad. He cannot find his balloon. Ella gives him the balloon. He smiles.',q:'When does Ella go to the park?',a:'On Sunday',opts:['On Sunday','On Friday','On Monday'],why:'בתחילת הסיפור נאמר On Sunday.'},
+{t:'story',story:'On Sunday, Ella goes to the park with her brother. They see a red balloon behind a tree. A little boy is sad. He cannot find his balloon. Ella gives him the balloon. He smiles.',q:'Where is the balloon?',a:'Behind a tree',opts:['Behind a tree','Under a car','In the mall'],why:'Behind a tree = מאחורי עץ.'},
+{t:'story',story:'On Sunday, Ella goes to the park with her brother. They see a red balloon behind a tree. A little boy is sad. He cannot find his balloon. Ella gives him the balloon. He smiles.',q:'Why is the boy sad?',a:'He cannot find his balloon.',opts:['He cannot find his balloon.','He is at school.','He has no bike.'],why:'הילד עצוב כי לא מצא את הבלון שלו.'},
+{t:'story',story:'Nina and Grandpa go to town by bus. Grandpa wants to buy a book. Nina wants a new hat. First, they visit the bookshop. Then they go to the clothes shop next to the mall.',q:'How do Nina and Grandpa go to town?',a:'By bus',opts:['By bus','By plane','By boat'],why:'בטקסט כתוב go to town by bus.'},
+{t:'story',story:'Nina and Grandpa go to town by bus. Grandpa wants to buy a book. Nina wants a new hat. First, they visit the bookshop. Then they go to the clothes shop next to the mall.',q:'What does Nina want?',a:'A new hat',opts:['A new hat','A new book','A bicycle'],why:'Nina wants a new hat.'},
+{t:'story',story:'Nina and Grandpa go to town by bus. Grandpa wants to buy a book. Nina wants a new hat. First, they visit the bookshop. Then they go to the clothes shop next to the mall.',q:'Where is the clothes shop?',a:'Next to the mall',opts:['Next to the mall','Behind the hospital','Under the school'],why:'החנות נמצאת ליד הקניון.'},
+{t:'story',story:'On Thursday, Tom goes to the clinic with his mother. His mom is a nurse. After work, they walk to the supermarket. Tom buys apples and bread.',q:'Who is a nurse?',a:'Tom’s mom',opts:['Tom’s mom','Tom','Tom’s teacher'],why:'His mom is a nurse.'},
+{t:'story',story:'On Thursday, Tom goes to the clinic with his mother. His mom is a nurse. After work, they walk to the supermarket. Tom buys apples and bread.',q:'Where do they go after work?',a:'To the supermarket',opts:['To the supermarket','To the cinema','To the park'],why:'After work, they walk to the supermarket.'},
+{t:'story',story:'On Thursday, Tom goes to the clinic with his mother. His mom is a nurse. After work, they walk to the supermarket. Tom buys apples and bread.',q:'What does Tom buy?',a:'Apples and bread',opts:['Apples and bread','Jeans and a hat','A book'],why:'Tom buys apples and bread.'},
+{t:'build',q:'סדרי את המילים: הבלון מאחורי העץ.',a:'The balloon is behind the tree.',words:['tree.','behind','the','The','is','balloon'],why:'Behind = מאחורי.'}]}
+];
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));}
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+
+/* ---------- state ---------- */
+const KEY='magic-town-click3-v3';
+let state={name:'',avatar:'',stars:0,earned:0,u:{},exam:0,speed:0,stickers:[],sound:true};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')state={...state,...s};}catch(e){}
+if(!state.migrated){try{const old=JSON.parse(localStorage.getItem('magic-town-click3-v2')||'null');if(old&&typeof old==='object'){state.stars+=old.stars||0;state.earned+=old.stars||0;for(const k in (old.done||{}))state.u[k]={best:old.done[k],cards:false,match:false};state.exam=Math.max(state.exam,old.exam||0);}}catch(e){}state.migrated=true;}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
+const us=id=>state.u[id]||(state.u[id]={best:0,cards:false,match:false});
+const rate=p=>p>=90?3:p>=70?2:p>0?1:0;
+
+/* ---------- emoji for words ---------- */
+const EMO={policeman:'👮',doctor:'🧑‍⚕️',nurse:'👩‍⚕️',fireman:'🧑‍🚒',teacher:'👩‍🏫',shopkeeper:'🧑‍💼',vet:'🐶',driver:'🚌',grandma:'👵',brother:'👦',hospital:'🏥',clinic:'🩺',park:'🌳',school:'🏫',mall:'🛍️',supermarket:'🛒',cinema:'🎬','fire station':'🚒','police station':'🚓','bus stop':'🚏',kiosk:'🏪',bike:'🚲',car:'🚗',bus:'🚌',van:'🚐',truck:'🚚',boat:'⛵',train:'🚆',plane:'✈️',helicopter:'🚁',taxi:'🚕',ambulance:'🚑',in:'📥',on:'🔝',under:'⬇️',behind:'🙈','in front of':'👀','next to':'↔️',left:'👈',right:'👉','turn left':'⬅️','turn right':'➡️','go to':'🚶‍♀️',where:'📍','clothes shop':'👗',bookshop:'📚',jeans:'👖',sweater:'🧥','t-shirt':'👕',hat:'👒','snack bar':'🥪',open:'🔓',free:'🎁',sunday:'1️⃣',monday:'2️⃣',tuesday:'3️⃣',wednesday:'4️⃣',thursday:'5️⃣',friday:'6️⃣',saturday:'7️⃣',who:'🧑',what:'❓',when:'⏰',how:'🛠️',why:'🤔',which:'🎨',lost:'😟',glasses:'👓',find:'🔍',balloon:'🎈',help:'🤝',shop:'🏪'};
+const emo=w=>EMO[String(w).toLowerCase()]||'✨';
+const COLORS=[['#ff5fa2','#d93f82'],['#ffb020','#d98a00'],['#12b886','#0c8f68'],['#7b5cff','#5a3ee0'],['#38a8f5','#1b82cc'],['#ff7a45','#d9582a']];
+const AVATARS=['🦄','🐱','🦊','🐼','🐰','🐨','🐸','🐯'];
+const STICKERS=[['🌈','Rainbow',5],['🍓','Strawberry',5],['🌸','Flower',5],['🍦','Ice cream',6],['🎀','Ribbon',6],['🌻','Sunflower',6],['🐱','Kitten',8],['🧁','Cupcake',8],['🎨','Paints',8],['🦋','Butterfly',10],['🐶','Puppy',10],['🦄','Unicorn',12],['🐬','Dolphin',12],['🐼','Panda',12],['🪐','Planet',15],['👑','Crown',20],['🏰','Castle',25],['💎','Diamond',30]];
+
+/* ---------- sound + speech + fx ---------- */
+let ac=null;
+function tone(notes,type,len,gap,vol){if(!state.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t0=ac.currentTime+.01;notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;const t=t0+i*gap;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+len+.03);});}catch(e){}}
+const sfx={tap:()=>tone([700],'triangle',.06,0,.07),flip:()=>tone([880,1175],'sine',.08,.05,.07),good:()=>tone([523,659,784,1047],'triangle',.2,.08,.16),bad:()=>tone([330,262],'sine',.22,.13,.13),coin:()=>tone([988,1319],'square',.1,.07,.05),win:()=>tone([523,659,784,659,784,1047],'triangle',.24,.11,.16)};
+function say(t){if(!('speechSynthesis' in window))return;t=String(t).replace(/\([^)]*[\u0590-\u05FF][^)]*\)/g,' ').replace(/[\u0590-\u05FF\u05F3\u05F4]+/g,' ').replace(/_{2,}/g,' blank ').replace(/\s+/g,' ').trim();if(!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.82;u.pitch=1.1;speechSynthesis.speak(u);}catch(e){}}
+function unlock(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}}catch(e){}document.removeEventListener('pointerdown',unlock,true);}
+document.addEventListener('pointerdown',unlock,true);
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(n){if(reduce)return;const fx=$('fx'),set=['⭐','✨','💖','🌸','🎉','🦋','🌈'];for(let i=0;i<n;i++){const s=document.createElement('span');s.className='conf';s.textContent=set[i%set.length];s.style.left=(Math.random()*100)+'%';s.style.fontSize=(16+Math.random()*20)+'px';s.style.setProperty('--dx',(Math.random()*180-90)+'px');s.style.setProperty('--r',(Math.random()*720-360)+'deg');s.style.animationDelay=(Math.random()*.4)+'s';fx.appendChild(s);setTimeout(()=>s.remove(),2900);}}
+let toastT=null;
+function toast(msg){const old=document.querySelector('.toast');if(old)old.remove();const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),2600);}
+function bump(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}
+function addStars(n){if(n<=0)return;state.stars+=n;state.earned+=n;save();updateTop();bump($('starChip'));sfx.coin();}
+
+/* ---------- navigation ---------- */
+let speedTimer=null;
+function show(name){if(name!=='speed'&&speedTimer){clearInterval(speedTimer);speedTimer=null;}closeSheet();try{speechSynthesis.cancel();}catch(e){}document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===name));window.scrollTo(0,0);}
+function updateTop(){$('meFace').textContent=state.avatar||'🦋';$('meName').textContent=state.name||'Magic Town';$('starChip').textContent='⭐ '+state.stars;$('soundBtn').textContent=state.sound?'🔊':'🔇';$('shopChip').textContent='🎁 '+state.stickers.length;}
+function wordmark(el){const k=[['#ff5fa2'],['#ffb020'],['#12b886'],['#7b5cff'],['#38a8f5']];let i=0;el.innerHTML=[...'Magic Town'].map(ch=>{if(ch===' ')return '<span class="gap"></span>';const c=k[i%k.length][0];const rot=(i%2?4:-5)+'deg';return `<span style="--k:${c};--rot:${rot};--i:${i++}">${ch}</span>`;}).join('');}
+
+/* ---------- welcome ---------- */
+let pickAv=state.avatar||AVATARS[0];
+function avButtons(list,cur){return list.map(a=>`<button class="av ${a===cur?'on':''}" data-av="${a}" aria-label="דמות ${a}">${a}</button>`).join('');}
+function renderWelcome(){wordmark($('wm1'));$('avPick').innerHTML=avButtons(AVATARS,pickAv);$('nameIn').value=state.name||'';}
+$('avPick').addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(!b)return;pickAv=b.dataset.av;sfx.tap();$('avPick').querySelectorAll('.av').forEach(x=>x.classList.toggle('on',x===b));});
+$('goBtn').addEventListener('click',()=>{state.name=$('nameIn').value.trim();state.avatar=pickAv;save();sfx.win();confetti(30);home();});
+$('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('goBtn').click();});
+
+/* ---------- home map ---------- */
+const PATH=[...units.slice(0,3).map(u=>({k:'u',u})),{k:'speed'},...units.slice(3,6).map(u=>({k:'u',u})),{k:'shop'},...units.slice(6).map(u=>({k:'u',u})),{k:'exam'}];
+function nextIndex(){const i=PATH.findIndex(p=>p.k==='u'&&rate(us(p.u.id).best)<2);return i<0?PATH.length-1:i;}
+function homeMessage(){const n=state.name?state.name+'! ':'';const done=units.filter(u=>rate(us(u.id).best)>=2).length;
+ if(state.earned===0)return `היי ${n}לחצי על התחנה הראשונה ונתחיל להרפתק 🌟`;
+ if(done===units.length)return `וואו ${n}עברת את כל התחנות! הטירה מחכה לך בסוף הדרך 🏰`;
+ const p=PATH[nextIndex()];return `כבר אספת ${state.earned} כוכבים! התחנה הבאה שלך: ${p.u.name} ${p.u.emoji}`;}
+function renderMap(){const ROW=152,TOP=60,offs=[0,74,98,74,0,-74,-98,-74];
+ const pts=PATH.map((p,i)=>({x:160+offs[i%8],y:TOP+i*ROW}));const H=pts[pts.length-1].y+110;
+ let d=`M${pts[0].x} ${pts[0].y-60} L${pts[0].x} ${pts[0].y}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];d+=` C${a.x} ${a.y+ROW/2} ${b.x} ${b.y-ROW/2} ${b.x} ${b.y}`;}
+ const nx=nextIndex();
+ const decoSet=['🌳','🌷','🏡','🌲','⛲','🎈','🌼','🏠','🍄','🌳','🎪','🌻'];
+ let deco='';pts.forEach((p,i)=>{if(i===0)return;const side=p.x>=160?44:276;deco+=`<span class="deco" style="left:${side}px;top:${p.y-ROW/2+8}px">${decoSet[i%decoSet.length]}</span>`;});
+ const stops=PATH.map((p,i)=>{const {x,y}=pts[i];let em,label,sub='',stars='',cls=p.k,col;
+  if(p.k==='u'){const r=rate(us(p.u.id).best);const ui=units.indexOf(p.u);col=COLORS[ui%COLORS.length];em=p.u.emoji;label=p.u.name;stars=`<span class="stars">${[0,1,2].map(j=>`<i class="${j<r?'on':''}">★</i>`).join('')}</span>`;if(r>=2)cls+=' done';}
+  else if(p.k==='speed'){col=['#ffc23d','#e09c0b'];em='⚡';label='Speed Game';sub=state.speed?`שיא: ${state.speed}`:'משחק מהירות';}
+  else if(p.k==='shop'){col=['#ff7ac6','#d64f9f'];em='🎁';label='Stickers';sub=`${state.stickers.length} מדבקות`;}
+  else{col=['#9b7bff','#6a4be6'];em='🏰';label='Final Challenge';sub=state.exam?`שיא: ${state.exam}%`:'המבחן הגדול';}
+  if(i===nx)cls+=' next';
+  return `<button class="stop ${cls}" style="left:${x}px;top:${y}px;--c:${col[0]};--cd:${col[1]}" data-i="${i}" aria-label="${esc(label)}"><span class="disc">${em}</span><span class="lbl"><span class="ltr">${esc(label)}</span>${stars}${sub?`<small>${esc(sub)}</small>`:''}</span></button>`;}).join('');
+ const me=pts[nx];const mx=me.x>=160?me.x-70:me.x+70;
+ $('map').style.height=H+'px';
+ $('map').innerHTML=`<svg width="320" height="${H}" viewBox="0 0 320 ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--road)" stroke-width="44" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--roadline)" stroke-width="4" stroke-dasharray="12 16" stroke-linecap="round"/></svg>${deco}${stops}<span class="me-marker" style="left:${mx}px;top:${me.y-34}px">${state.avatar||'🦋'}</span>`;}
+$('map').addEventListener('click',e=>{const b=e.target.closest('.stop');if(!b)return;sfx.tap();const p=PATH[+b.dataset.i];if(p.k==='u')openUnit(p.u.id);else if(p.k==='speed')startSpeed();else if(p.k==='shop')openShop();else startExam();});
+function home(){updateTop();wordmark($('wm2'));$('homeBubble').textContent=homeMessage();renderMap();show('home');
+ const nb=document.querySelector('.stop.next');if(nb&&state.earned>0)setTimeout(()=>nb.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}),350);}
+
+/* ---------- unit screen ---------- */
+let unit=null;
+function openUnit(id,tab){unit=units.find(u=>u.id===id);if(!unit)return;const ui=units.indexOf(unit);
+ $('unitNum').textContent=`תחנה ${ui+1} מתוך ${units.length}`;$('uEmoji').textContent=unit.emoji;$('uEmoji').style.setProperty('--uc',unit.color);$('uName').textContent=unit.name;$('uDesc').textContent=unit.he+'. '+unit.desc;
+ show('unit');const s=us(id);openAct(tab||(!s.cards?'cards':!s.match?'match':'quiz'),true);}
+function renderSteps(cur){const s=us(unit.id);const r=rate(s.best);
+ const items=[['cards','🃏','כרטיסיות','להכיר את המילים',s.cards],['match','🧩','זיכרון','למצוא זוגות',s.match],['quiz','⭐','משימה',r?'★'.repeat(r)+'☆'.repeat(3-r):'10 שאלות',r>=2]];
+ $('steps').innerHTML=items.map(([k,e,t,sub,done],i)=>`<button class="step ${done?'done':''} ${k===cur?'cur':''}" data-tab="${k}"><span class="num">${done?'✓':i+1}</span><span class="se">${e}</span><b>${t}</b><small>${sub}</small></button>`).join('');}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;sfx.tap();openAct(b.dataset.tab);});
+function openAct(tab,quiet){if(tab==='quiz'){if(quiet){renderSteps('quiz');$('act').innerHTML=`<div class="done-box"><div class="big">⭐</div><h3>מוכנה למשימה?</h3><p>10 שאלות. על כל תשובה נכונה מהניסיון הראשון מקבלים כוכב.</p><button class="btn pink" id="goQuiz">יאללה, מתחילות! ✨</button></div>`;$('goQuiz').onclick=()=>startQuiz(unit.q,false);}else startQuiz(unit.q,false);return;}
+ renderSteps(tab);if(tab==='cards')renderCards();else renderMatch();}
+
+/* flashcards */
+function renderCards(){const v=unit.v;let i=0;const seen=new Set();
+ const draw=()=>{const [en,he]=v[i];seen.add(i);const last=i===v.length-1;
+  $('act').innerHTML=`<p class="act-hint">הקישי על הכרטיס כדי לראות מה זה בעברית</p><div class="flash-area"><button class="flash" id="flash" aria-label="הפכי את הכרטיס"><span class="inner"><span class="face"><span class="fe">${emo(en)}</span><b class="ltr">${esc(en)}</b><small>🔄 הפכי אותי</small></span><span class="face back"><span class="fe">${emo(en)}</span><b>${esc(he)}</b><small class="ltr">${esc(en)}</small></span></span></button>
+  <div class="flash-nav"><button class="round-btn" id="fPrev" ${i===0?'disabled':''} aria-label="הכרטיס הקודם">→</button><span class="dots">${v.map((_,k)=>`<i class="${k===i?'cur':seen.has(k)?'seen':''}"></i>`).join('')}</span><button class="round-btn go" id="fNext" aria-label="${last?'סיימתי':'הכרטיס הבא'}">${last?'✓':'←'}</button></div>
+  <button class="pill" id="fSay">🔊 שמעי שוב</button></div>`;
+  setTimeout(()=>say(en),120);
+  $('flash').onclick=()=>{$('flash').classList.toggle('flipped');sfx.flip();};
+  $('fPrev').onclick=()=>{if(i>0){i--;sfx.tap();draw();}};
+  $('fNext').onclick=()=>{if(!last){i++;sfx.tap();draw();}else finishCards();};
+  $('fSay').onclick=()=>say(en);};
+ draw();}
+function finishCards(){const s=us(unit.id);const first=!s.cards;s.cards=true;save();sfx.win();confetti(26);if(first)setTimeout(()=>addStars(1),400);renderSteps('match');
+ $('act').innerHTML=`<div class="done-box"><div class="big">🃏✨</div><h3>הכרת את כל ${unit.v.length} המילים!</h3><p>${first?'קיבלת כוכב ⭐ ':''}עכשיו בואי נבדוק אם את זוכרת אותן.</p><button class="btn pink" id="toMatch">למשחק הזיכרון 🧩</button></div>`;
+ $('toMatch').onclick=()=>openAct('match');}
+
+/* memory match */
+function renderMatch(){const pairs=shuffle(unit.v).slice(0,6);const tiles=shuffle(pairs.flatMap((p,k)=>[{k,t:p[0],en:true},{k,t:p[1],en:false}]));
+ let open=[],lock=false,found=0,tries=0;
+ $('act').innerHTML=`<p class="act-hint">מצאי זוגות: מילה באנגלית והתרגום שלה. <b id="mTries">0</b> ניסיונות</p><div class="mgrid" id="mgrid">${tiles.map((t,i)=>`<button class="mt" data-i="${i}" aria-label="קלף ${i+1}"><span class="mb">✦</span><span class="mf ${t.en?'ltr':''}">${t.en?`<span class="e">${emo(t.t)}</span>`:''}${esc(t.t)}</span></button>`).join('')}</div>`;
+ $('mgrid').addEventListener('click',e=>{const b=e.target.closest('.mt');if(!b||lock||b.classList.contains('up'))return;const i=+b.dataset.i,t=tiles[i];b.classList.add('up');sfx.flip();if(t.en)say(t.t);open.push(b);
+  if(open.length<2)return;tries++;$('mTries').textContent=tries;const [a,c]=open;
+  if(tiles[+a.dataset.i].k===tiles[+c.dataset.i].k){open=[];found++;setTimeout(()=>{a.classList.add('got');c.classList.add('got');sfx.good();},220);if(found===pairs.length)setTimeout(()=>finishMatch(tries,pairs.length),900);}
+  else{lock=true;setTimeout(()=>{a.classList.remove('up');c.classList.remove('up');open=[];lock=false;},950);}});}
+function finishMatch(tries,n){const s=us(unit.id);const first=!s.match;s.match=true;save();sfx.win();confetti(34);if(first)setTimeout(()=>addStars(2),400);renderSteps('quiz');
+ const great=tries<=n+3;
+ $('act').innerHTML=`<div class="done-box"><div class="big">${great?'🧠👑':'🧩🎉'}</div><h3>${great?'זיכרון של פילה!':'מצאת את כל הזוגות!'}</h3><p>${tries} ניסיונות. ${first?'קיבלת 2 כוכבים ⭐⭐ ':''}</p><div class="frow"><button class="btn pink" id="toQuiz">למשימה ⭐</button><button class="btn ghost" id="again">עוד סיבוב</button></div></div>`;
+ $('toQuiz').onclick=()=>startQuiz(unit.q,false);$('again').onclick=()=>renderMatch();}
+
+/* ---------- quiz ---------- */
+function sceneFor(q){
+ const u = (q.source && units.find(x=>x.name===q.source)) || unit || units.find(x=>x.id==='places');
+ const a=String(q.a), whole=(q.q+' '+a).toLowerCase();
+ const id=u.id;
+ const is=(...words)=>words.some(w=>whole.includes(w));
+ const wrap=(body,back='#e8edff')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 285" role="img" aria-label="איור שממחיש: ${esc(a)}"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${back}"/><stop offset="1" stop-color="#fff8ed"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#715b92" flood-opacity=".16"/></filter></defs><rect width="560" height="285" fill="url(#sky)"/><circle cx="489" cy="44" r="25" fill="#ffe39a" opacity=".9"/><path d="M33 55q23-32 47 0q36-4 31 18H24q-15-15 9-18Zm350 32q22-31 47 0q37-5 33 19h-86q-14-14 6-19Z" fill="#fff" opacity=".85"/>${body}</svg>`;
+ const shadow=`<ellipse cx="280" cy="253" rx="160" ry="14" fill="#ab94c5" opacity=".13"/>`;
+ const emoji=(symbol,x,y,size=82)=>`<text class="character-animate" x="${x}" y="${y}" font-family="Apple Color Emoji,Segoe UI Emoji,Arial" font-size="${size}" text-anchor="middle">${symbol}</text>`;
+ const tag=(label,x=280,y=259,color='#735891')=>`<rect x="${x-115}" y="${y-28}" width="230" height="37" rx="18" fill="#fff" opacity=".95"/><text x="${x}" y="${y-3}" font-size="20" text-anchor="middle" font-family="Arial" font-weight="bold" fill="${color}">${esc(label.slice(0,24))}</text>`;
+ const ground=`<path d="M0 228Q130 209 280 233T560 223V285H0Z" fill="#b9e6ca"/><path d="M0 250H560" stroke="#fff" stroke-width="2" opacity=".5"/>`;
+ const building=(label,icon,x=210)=>`<g filter="url(#sh)"><rect x="${x}" y="92" width="140" height="144" rx="11" fill="#bca4e3"/><path d="M${x-12} 93l82-55 82 55Z" fill="#9d80d1"/><rect x="${x+13}" y="113" width="114" height="35" rx="7" fill="#fff"/><text x="${x+70}" y="137" font-size="15" font-weight="bold" text-anchor="middle" font-family="Arial" fill="#795f9c">${esc(label.slice(0,14).toUpperCase())}</text><rect x="${x+46}" y="175" width="48" height="61" rx="6" fill="#e9d9f7"/><rect x="${x+9}" y="177" width="29" height="31" rx="5" fill="#e5faff"/><rect x="${x+102}" y="177" width="29" height="31" rx="5" fill="#e5faff"/></g>${emoji(icon,x+107,93,42)}`;
+ function getPlace(){if(is('fire station','fireman'))return ['FIRE STATION','🚒'];if(is('hospital','doctor','nurse','clinic','vet'))return [is('clinic')?'CLINIC':'HOSPITAL','🏥'];if(is('police','policeman'))return ['POLICE','🚓'];if(is('cinema','film','movie'))return ['CINEMA','🎬'];if(is('bookshop','book'))return ['BOOKSHOP','📚'];if(is('supermarket','food'))return ['MARKET','🛒'];if(is('school','teacher'))return ['SCHOOL','🏫'];if(is('park'))return ['PARK','🌳'];if(is('snack bar','sandwich'))return ['SNACK BAR','🥪'];if(is('bus stop'))return ['BUS STOP','🚏'];if(is('mall','shop','jeans'))return ['MALL','🛍️'];return ['OUR TOWN','🏡'];}
+ if(id==='jobs'||id==='places'){
+  const [name,icon]=getPlace();const char=is('nurse')?'👩‍⚕️':is('doctor')?'👨‍⚕️':is('teacher')?'👩‍🏫':is('vet')?'👩‍⚕️':is('fireman')?'👩‍🚒':is('policeman','police')?'👮‍♀️':is('driver')?'👩‍✈️':is('grandma')?'👵':is('grandpa')?'👴':'👧';
+  const picture=wrap(`${ground}${building(name,icon)}${emoji(char,125,218,110)}<path d="M174 181q27-24 42-13" fill="none" stroke="#a47bcc" stroke-width="5" stroke-dasharray="8 9"/>${emoji('✨',437,172,30)}${tag(name)}`,'#e3e5ff');
+  return {svg:picture,caption:is('grandma')?'This is my grandma.':is('police')?'A policeman works at the police station.':is('teacher')?'A teacher works at a school.':is('nurse','doctor')?'A nurse or doctor works at a hospital.':is('fireman')?'A fireman works at a fire station.':name==='PARK'?'Children play in the park.':`Welcome to the ${name.toLowerCase()}!`};
+ }
+ if(id==='transport'){
+  const items=[['helicopter','🚁'],['ambulance','🚑'],['plane','✈️'],['train','🚆'],['truck','🚚'],['boat','⛵'],['bike','🚲'],['bus','🚌'],['taxi','🚕'],['van','🚐'],['car','🚗']];const found=items.find(([w])=>is(w));let [name,pic]=found||['bus','🚌'];if(is('walk'))[name,pic]=['walk','🚶‍♀️'];
+  const sea=name==='boat';const air=['plane','helicopter'].includes(name);const tracks=name==='train';
+  const setting=sea?`<path d="M0 185Q45 169 95 185T195 185T295 185T395 185T560 185V285H0" fill="#8ecfeb"/><path d="M0 213Q60 197 122 216T242 213T360 213T560 210" fill="none" stroke="#fff" stroke-width="7" opacity=".65"/>`:air?`<path d="M0 241Q140 182 274 240T560 230V285H0Z" fill="#b7e4c7"/>`:tracks?`<rect y="225" width="560" height="60" fill="#d8d3e2"/><path d="M0 239H560M0 262H560" stroke="#8c7897" stroke-width="7"/><path d="M20 231v42m70-42v42m70-42v42m70-42v42m70-42v42m70-42v42m70-42v42m70-42v42" stroke="#a18fad" stroke-width="8"/>`:`${ground}<rect y="236" width="560" height="49" fill="#b9b1c5"/><path d="M0 261H560" stroke="#fff" stroke-width="4" stroke-dasharray="26 20"/>`;
+  return {svg:wrap(`${setting}${shadow}${emoji(pic,280,air?180:sea?195:225,151)}${emoji('✨',385,115,42)}${tag(name.toUpperCase(),280,268)}`,'#dcefff'),caption:name==='walk'?'I walk to school.':`I go by ${name}.`};
+ }
+ if(id==='position'){
+  let pos=is('in front of','בחזית')?'front':is('next to','ליד')?'next':is('under','מתחת')?'under':is('behind','מאחורי')?'behind':is('on','על')?'on':is('in','בתוך')?'in':'next';
+  const box=`<g filter="url(#sh)"><rect x="252" y="116" width="154" height="115" rx="12" fill="#c5a6e8"/><path d="M252 116l39-35h153l-38 35Z" fill="#a88ad8"/><path d="M406 116l38-35v111l-38 39Z" fill="#9677ce"/><path d="M269 139h121" stroke="#eee3ff" stroke-width="5"/></g>`;
+  const coords={front:[275,220,103],behind:[286,135,92],next:[135,210,103],under:[310,242,82],on:[325,102,94],in:[323,188,79]};const [x,y,z]=coords[pos];let body=`${ground}${shadow}`;let caption={front:'The cat is in front of the box.',behind:'The cat is behind the box.',next:'The cat is next to the box.',under:'The cat is under the table.',on:'The cat is on the box.',in:'The cat is in the box.'}[pos];
+  if(pos==='under'&&is('ball','table')){body+=`<rect x="181" y="142" width="204" height="21" rx="8" fill="#b996df"/><rect x="203" y="163" width="17" height="91" rx="4" fill="#8d72bd"/><rect x="345" y="163" width="17" height="91" rx="4" fill="#8d72bd"/><circle cx="278" cy="224" r="23" fill="#f39aae" stroke="#fff" stroke-width="5"/><path d="M259 210q19 23 39 9" fill="none" stroke="#fff9" stroke-width="5"/>`;caption='The ball is under the table.';}
+  else if(pos==='under'&&is('dog','car')){body+=`${emoji('🚗',282,169,126)}${emoji('🐶',284,244,67)}`;caption='The dog is under the car.';}
+  else if(pos==='on'&&is('book','desk')){body+=`<rect x="179" y="155" width="206" height="17" rx="4" fill="#b48ad4"/><rect x="194" y="172" width="18" height="86" fill="#9a74c3"/><rect x="357" y="172" width="18" height="86" fill="#9a74c3"/>${emoji('📕',282,150,85)}`;caption='The book is on the desk.';}
+  else if(pos==='front'&&is('bicycle','school')){body+=`${building('SCHOOL','🏫',206)}${emoji('🚲',276,225,119)}`;caption='The bicycle is in front of the school.';}
+  else if(pos==='next'&&is('cinema','park')){body+=`${building('CINEMA','🎬',89)}${emoji('🌳',411,227,141)}`;caption='The cinema is next to the park.';}
+  else if(pos==='behind'){body+=`${emoji('🐱',x,y,z)}${box}`;}
+  else if(pos==='in'){body+=`<rect x="252" y="116" width="154" height="115" rx="12" fill="#d3b8f1"/>${emoji('🐱',x,y,z)}<rect x="252" y="188" width="154" height="44" fill="#b795df" opacity=".84"/>`;}
+  else body+=`${box}${emoji('🐱',x,y,z)}`;
+  let txt={front:'IN FRONT OF',behind:'BEHIND',next:'NEXT TO',under:'UNDER',on:'ON',in:'IN'}[pos];
+  return {svg:wrap(`${body}${tag(txt,280,271)}`,'#f7ecff'),caption};
+ }
+ if(id==='navigator'){
+  const right=is('right','ימינה','➡️')&&!is('left','שמאלה','⬅️');const left=is('left','שמאלה','⬅️');const dir=left?'LEFT':right?'RIGHT':'FOLLOW THE ROAD';
+  const arrow=left?'←':right?'→':'↑';return {svg:wrap(`<path d="M0 227H560V285H0Z" fill="#b1dec5"/><path d="M243 285V108h74v177" fill="#b9b1c9"/><path d="M0 207h560v58H0" fill="#b9b1c9"/><path d="M0 236h560" stroke="#fff" stroke-width="4" stroke-dasharray="20 20"/><path d="M280 285V105" stroke="#fff" stroke-width="4" stroke-dasharray="22 17"/>${building('SCHOOL','🏫',55)}${building('PARK','🌳',362)}<circle cx="280" cy="197" r="49" fill="#fff" stroke="#c2a4ee" stroke-width="5"/><text x="280" y="224" font-family="Arial" font-size="72" font-weight="bold" text-anchor="middle" fill="#8e6bd0">${arrow}</text>${tag(dir,280,271)}`,'#e6ecff'),caption:left?'Turn left.':right?'Turn right.':'Go to the park, then follow the road.'};
+ }
+ if(id==='shopping'){
+  const goods=[['book','📚','BOOKSHOP'],['jeans','👖','CLOTHES'],['hat','👒','CLOTHES'],['sweater','🧥','CLOTHES'],['shirt','👕','CLOTHES'],['sandwich','🥪','SNACK BAR'],['snack','🍟','SNACK BAR'],['free','🎁','SPECIAL OFFER'],['mall','🛍️','MALL']];const entry=goods.find(([w])=>is(w))||['mall','🛍️','SHOP'];let [word,pic,shop]=entry;
+  const art=wrap(`${ground}<g filter="url(#sh)"><rect x="129" y="93" width="304" height="145" rx="14" fill="#ffdabf"/><path d="M114 100h336l-20-49H136Z" fill="#f4a2be"/><path d="M132 100h298v20H132Z" fill="#fff2e6"/><rect x="154" y="137" width="120" height="90" rx="8" fill="#fff9f6"/><rect x="292" y="137" width="115" height="90" rx="8" fill="#fff9f6"/><path d="M280 138v92" stroke="#dbb3a9" stroke-width="4"/></g>${emoji(pic,343,205,90)}${emoji('🛍️',207,203,78)}${tag(shop,280,271)}`,'#ffe9ef');
+  return {svg:art,caption:word==='free'?'Buy one, get one free!':word==='mall'?'Let’s go to the mall!':`Let's buy ${word==='book'?'books':word==='shirt'?'a T-shirt':word==='sandwich'?'a sandwich':word==='hat'?'a hat':word}!`};
+ }
+ if(id==='days'){
+  const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];let selected=names.find(d=>a.toLowerCase().includes(d.toLowerCase()))||names.find(d=>whole.includes(d.toLowerCase()));const dates=names.map((d,i)=>{const x=26+i*74;const chosen=d===selected;return `<g><rect x="${x}" y="96" width="66" height="108" rx="12" fill="${chosen?'#aa8de7':'#fff'}" stroke="${chosen?'#8767d0':'#e7dff5'}" stroke-width="3"/><text x="${x+33}" y="129" text-anchor="middle" font-family="Arial" font-size="${d==='Wednesday'?'8':'10'}" font-weight="bold" fill="${chosen?'#fff':'#80649e'}">${d.slice(0,3).toUpperCase()}</text><text x="${x+33}" y="178" font-family="Arial" text-anchor="middle" font-weight="bold" font-size="27" fill="${chosen?'#fff':'#afa0c7'}">${i+1}</text>${chosen?emoji('⭐',x+54,87,30):''}</g>`}).join('');return {svg:wrap(`${dates}${tag(selected||'7 DAYS A WEEK',280,266)}`,'#f2eafa'),caption:selected?`Today is ${selected}.`:'There are seven days in a week.'};
+ }
+ if(id==='wh'){
+  const key=['Who','What','Where','When','How','Why','Which'].find(w=>a.toLowerCase()===w.toLowerCase())||['Who','What','Where','When','How','Why','Which'].find(w=>whole.includes(w.toLowerCase()))||'What';const specs={Who:['👩‍🏫','WHO?','a person'],What:['🎁','WHAT?','a thing'],Where:['📍','WHERE?','a place'],When:['📅','WHEN?','a time'],How:['🚲','HOW?','a way'],Why:['💡','WHY?','a reason'],Which:['🎨','WHICH?','a choice']};const [pic,text,hint]=specs[key];return {svg:wrap(`${ground}<circle cx="278" cy="150" r="108" fill="#fff" opacity=".85"/><circle cx="280" cy="143" r="91" fill="#f1e7ff"/>${emoji(pic,280,188,112)}${emoji('❓',112,112,52)}${emoji('✨',441,158,52)}${tag(text,280,264)}`,'#eadfff'),caption:`${key} asks about ${hint}.`};
+ }
+ if(id==='reading'){
+  const balloon=is('balloon','ella','little boy','tree');const nina=is('nina','grandpa','hat','bookshop');let objs=balloon?`${emoji('🎈',328,155,112)}${emoji('🌳',142,230,140)}${emoji('👧',419,232,90)}`:nina?`${emoji('🚌',285,229,137)}${emoji('👧',102,213,85)}${emoji('👴',429,205,89)}`:`${emoji('🏥',284,195,139)}${emoji('👩‍⚕️',119,220,93)}${emoji('🍎',438,222,87)}`;let title=balloon?'THE BALLOON':nina?'A DAY IN TOWN':'AT THE CLINIC';return {svg:wrap(`${ground}${objs}${tag(title,280,272)}`,'#f9e6ee'),caption:balloon?'Ella finds a red balloon behind a tree.':nina?'Nina and Grandpa go to town by bus.':'Tom and his mother go to the clinic.'};
+ }
+ return {svg:wrap(`${ground}${emoji('🌷',280,218,134)}${tag('GREAT LEARNING',280,267)}`),caption:a};
+}
+// Dynamic depiction of the *selected* idea (even when it is wrong), never the hidden solution.
+function sceneForPicked(q,value){
+ const v=String(value).trim(), lower=v.toLowerCase();
+ const owner=((q.source&&units.find(u=>u.name===q.source))||unit||units[0]);
+ const has=(pattern)=>pattern.test(lower);
+ let category=owner.id;
+ if(has(/\b(who|what|where|when|why|which|how)\b/) && /^(who|what|where|when|why|which|how)\b/i.test(v)) category='wh';
+ else if(has(/\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/))category='days';
+ else if(has(/\b(helicopter|ambulance|plane|train|truck|boat|bike|bicycle|bus|taxi|van|car|walk)\b/)) category='transport';
+ else if(has(/\b(in front of|next to|behind|under)\b/)||/^(on|in)$/.test(lower))category='position';
+ else if(has(/\b(sweater|jeans|hat|shirt|book|sandwich|snack|shopping|mall|clothes)\b/))category='shopping';
+ else if(has(/\b(hospital|clinic|school|fire station|police station|park|cinema|supermarket|bookshop|bus stop|nurse|teacher|policeman|doctor|fireman|vet|grandma|grandpa)\b/))category='places';
+ // In grammar prompts keep the actual selected wording visible — including an incorrect preposition.
+ const fake={...q,q:'',a:v,source:(units.find(u=>u.id===category)||owner).name};
+ let d=sceneFor(fake);
+ // Show a literal illustration for numerical choices rather than the true seven-day week.
+ if(owner.id==='days' && /^(five|seven|ten|5|7|10)$/i.test(v)){
+  const count=({five:5,seven:7,ten:10})[lower]||Number(lower);
+  const tiles=Array.from({length:count},(_,i)=>{const x=74+(i%5)*93,y=58+Math.floor(i/5)*80;return `<g class="bounce-visual" style="animation-delay:${(i%5)*.08}s"><rect x="${x}" y="${y}" width="67" height="57" rx="12" fill="#fff" stroke="#b69de5" stroke-width="3"/><text x="${x+33}" y="${y+37}" text-anchor="middle" font-family="Arial" font-size="24" fill="#8269ac" font-weight="bold">${i+1}</text></g>`}).join('');
+  d={svg:`<svg viewBox="0 0 560 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${count} כרטיסים"><rect width="560" height="285" fill="#f4ebff"/>${tiles}<text x="280" y="268" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#8063a3">${count} CARDS</text></svg>`,caption:`${count} cards.`};
+ }
+ // A selected story option can describe something different than the whole story.
+ if(owner.id==='reading' && category==='reading'){
+  const symbols=has(/balloon/)?['🎈','🌳','👧']:has(/boy|sad/)?['👦','💭','🎈']:has(/mom|mother/)?['👩','👦','💖']:has(/ella/)?['👧','🌳','🎈']:has(/tom/)?['👦','🏫','📚']:['📖','🔎','💬'];
+  const pieces=symbols.map((em,i)=>`<text class="character-animate" x="${125+i*155}" y="${i===1?187:210}" text-anchor="middle" font-size="${i===1?112:89}" font-family="Apple Color Emoji,Segoe UI Emoji,Arial">${em}</text>`).join('');
+  d={svg:`<svg viewBox="0 0 560 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(v)}"><rect width="560" height="285" fill="#fce9f4"/><path d="M0 234 Q130 204 280 235T560 227V285H0Z" fill="#c8e9ce"/>${pieces}<rect x="120" y="238" width="320" height="35" rx="17" fill="white"/><text x="280" y="261" text-anchor="middle" font-size="16" font-family="Arial" fill="#8c6d99" font-weight="bold">MY STORY IDEA</text></svg>`,caption:v};
+ }
+ // If a child writes an unrecognized word or sentence, depict the exact text in a playful speech bubble.
+ if((q.t==='type'||q.t==='build') && (!/[a-z]{3}/i.test(v)|| !/\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday|bus|car|hat|under|behind|teacher|nurse|mall|park|book|school|hospital|bike|train|police|shop|balloon)\b/i.test(v))){
+  d={svg:`<svg viewBox="0 0 560 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="מה שכתבת"><rect width="560" height="285" fill="#f0e8ff"/><rect x="66" y="54" width="428" height="160" rx="29" fill="white" stroke="#d8c5f5" stroke-width="5"/><path d="M166 212l-11 28 54-28" fill="white" stroke="#d8c5f5" stroke-width="4"/><text class="character-animate" x="112" y="146" font-size="82" font-family="Apple Color Emoji,Segoe UI Emoji,Arial">✏️</text><text x="325" y="130" text-anchor="middle" font-size="24" font-family="Arial" font-weight="bold" fill="#7962a5">MY WORDS</text><text x="325" y="163" text-anchor="middle" font-size="16" fill="#987faf" font-family="Arial">LOOK AT WHAT YOU WROTE</text></svg>`,caption:v};
+ }
+ return d;
+}
+function gentleHint(q,n){
+ const owner=((q.source&&units.find(u=>u.name===q.source))||unit||units[0]).id;
+ if(n===1)return 'האיור מציג את מה שבחרת. קראי שוב את השאלה ובדקי אם התמונה באמת מתאימה לה.';
+ const hints={jobs:'מי הדמות בשאלה? איפה האדם הזה עובד בדרך כלל?',places:'חפשי בשאלה רמז למקום או לבעל מקצוע.',transport:'האם השאלה מתארת נסיעה ביבשה, באוויר או במים?',position:'דמייני את החפץ: האם הוא ליד, בתוך, מאחורי או מתחת?',navigator:'עקבי עם האצבע אחרי ההוראות. באיזה כיוון פונים?',shopping:'חשבי איזו חנות מוכרת את הדבר שמחפשים.',days:'דמייני לוח שנה והתקדמי יום אחד קדימה או אחורה. עם יום בשבוע משתמשים בדרך כלל ב־on.',wh:'שימי לב לתשובה במשפט: אדם, מקום, זמן, דבר או דרך?',reading:'חזרי לטקסט וחפשי משפט שמתייחס בדיוק לשאלה.'};
+ if(n===2)return hints[owner]||'חפשי את המילה החשובה בשאלה ונסי אפשרות אחרת.';
+ return `רמז נוסף: ${hints[owner]||'קראי שוב לאט'} אפשר גם ללחוץ על 🔊 כדי לשמוע את השאלה.`;
+}
+
+let Q=[],qi=0,qmode='lesson',firstTry=0,score=0,attempts=0,answered=false,built=[],combo=0,bestCombo=0,missed=[],tried=new Set();
+function convert(q){return Array.isArray(q)?{t:'choice',q:q[0],a:q[1],opts:q[2],why:q[3]}:q;}
+function normalize(s){return String(s).toLowerCase().trim().replace(/[.!?]+$/,'').replace(/\s+/g,' ').replace(/[’]/g,"'");}
+function startQuiz(list,exam){qmode=exam?'exam':'lesson';Q=list.map(convert);qi=0;firstTry=0;score=0;combo=0;bestCombo=0;missed=[];$('qRunner').textContent=state.avatar||'🦋';$('qGoal').textContent=exam?'🏰':'🏁';show('quiz');renderQ();}
+function startExam(){unit=null;const pool=units.flatMap(u=>u.q.map(convert).map(q=>({...q,source:u.name})));const picked=[];for(const u of units){picked.push(...shuffle(pool.filter(x=>x.source===u.name)).slice(0,u.id==='reading'?3:2));}picked.push(...shuffle(pool.filter(q=>!picked.includes(q))).slice(0,24-picked.length));startQuiz(shuffle(picked).slice(0,24),true);}
+function setProgress(f){$('qFill').style.width=(f*100)+'%';$('qRunner').style.right=(f*100)+'%';}
+function renderQ(){const q=Q[qi];attempts=0;answered=false;built=[];tried=new Set();closeSheet();setProgress(qi/Q.length);
+ $('qType').textContent=(q.t==='story'?'📖 בלשית קריאה':q.t==='type'?'✍️ כתבי את המילה':q.t==='build'?'🧩 בני משפט':'✨ בחרי תשובה')+`  ${qi+1}/${Q.length}`;
+ $('sayQ').hidden=!q.story&&/[\u0590-\u05FF]/.test(q.q)&&!/[a-z]{3}/i.test(q.q.replace(/[\u0590-\u05FF]/g,''));$('qStory').innerHTML=q.story?`<div class="story">${esc(q.story)}</div>`:'';$('qText').textContent=q.q;
+ const area=$('qArea');const check=$('checkBtn');check.disabled=true;check.textContent='בדיקה ✨';
+ if(q.t==='build'){$('qFoot').hidden=false;area.innerHTML=`<div class="slots" id="slots"></div><div class="bank" id="bank">${shuffle(q.words.map((w,i)=>({w,i}))).map(o=>`<button class="wd" data-i="${o.i}">${esc(o.w)}</button>`).join('')}</div>`;
+  $('bank').onclick=e=>{const b=e.target.closest('.wd');if(!b||answered||b.disabled)return;sfx.tap();built.push({w:q.words[+b.dataset.i],i:+b.dataset.i});drawBuilt(q);};
+  $('slots').onclick=e=>{const b=e.target.closest('.wd');if(!b||answered)return;sfx.tap();built=built.filter(o=>String(o.i)!==b.dataset.i);drawBuilt(q);};drawBuilt(q);}
+ else if(q.t==='type'){$('qFoot').hidden=false;area.innerHTML=`<input class="tin" id="tin" placeholder="Write here..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="התשובה שלך">`;const inp=$('tin');inp.oninput=()=>{check.disabled=!inp.value.trim();};inp.onkeydown=e=>{if(e.key==='Enter'&&inp.value.trim()&&!answered){e.preventDefault();doCheck();}};setTimeout(()=>inp.focus(),300);}
+ else{$('qFoot').hidden=true;const opts=shuffle(q.opts);area.innerHTML=`<div class="opts" id="opts">${opts.map((o,i)=>`<button class="opt" dir="auto" data-v="${esc(o)}"><span class="k">${['🍓','🍋','🫐','🍏'][i]}</span><span dir="auto">${esc(o)}</span></button>`).join('')}</div>`;
+  $('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||answered||b.disabled)return;doCheck(b.dataset.v);};}}
+function drawBuilt(q){$('slots').innerHTML=built.length?built.map(o=>`<button class="wd" data-i="${o.i}">${esc(o.w)}</button>`).join(''):'<span class="ph">הקישי על המילים לפי הסדר</span>';
+ $('bank').querySelectorAll('.wd').forEach(b=>b.disabled=built.some(o=>String(o.i)===b.dataset.i));$('checkBtn').disabled=built.length!==q.words.length;}
+function answerValue(q,v){if(q.t==='type')return $('tin').value;if(q.t==='build')return built.map(o=>o.w).join(' ');return v;}
+$('checkBtn').addEventListener('click',()=>doCheck());
+function doCheck(choice){const q=Q[qi];if(answered)return;const v=answerValue(q,choice);if(!String(v||'').trim())return;const good=normalize(v)===normalize(q.a);
+ if(good){answered=true;score++;if(attempts===0){firstTry++;combo++;bestCombo=Math.max(bestCombo,combo);}else combo=0;
+  document.querySelectorAll('#opts .opt').forEach(b=>{b.disabled=true;if(normalize(b.dataset.v)===normalize(q.a))b.classList.add('right');});
+  if($('tin'))$('tin').disabled=true;sfx.good();confetti(attempts===0?16:8);if(attempts===0&&combo>=3)comboPop(combo);openSheet(true,q,v);}
+ else{attempts++;combo=0;if(attempts===1)missed.push(q);
+  if(q.t==='choice'||q.t==='story'){tried.add(v);document.querySelectorAll('#opts .opt').forEach(b=>{if(tried.has(b.dataset.v)){b.disabled=true;b.classList.add('tried');}});}
+  sfx.bad();const c=$('qCard');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');openSheet(false,q,v);}}
+function comboPop(n){const old=document.querySelector('.combo');if(old)old.remove();const d=document.createElement('div');d.className='combo';d.textContent=`🔥 ${n} ברצף!`;document.body.appendChild(d);setTimeout(()=>d.remove(),1000);if(n===3||n===5||n>=8)setTimeout(sfx.win,250);}
+const CHEERS=['יש! 🎉','מדהים! ⭐','בול! 🎯','וואו! 💖','אלופה! 🏆','מושלם! ✨'];
+function openSheet(good,q,v,revealed){const sh=$('sheet');let html;
+ if(good||revealed){const sc=sceneFor(q);const cap=sc.caption||q.a;
+  const sub=revealed?'הנה התשובה. בפעם הבאה זה יצליח!':attempts===0?(combo>=2?`🔥 ${combo} נכונות ברצף`:'נכון מהניסיון הראשון'):'כל הכבוד שלא ויתרת!';
+  html=`<div class="sheet-card good"><div class="sh-head"><span class="sh-emoji">${revealed?'💡':state.avatar||'🦋'}</span><div><b>${revealed?'זאת התשובה:':CHEERS[(qi+score)%CHEERS.length]}</b><small>${sub}</small></div></div>
+  ${revealed?`<button class="sh-say" id="shAns">🔊 ${esc(q.a)}</button>`:''}
+  <div class="sh-pic">${sc.svg}</div><button class="sh-say" id="shSay">🔊 ${esc(cap)}</button>
+  ${q.why?`<p class="sh-why">💡 ${esc(q.why)}</p>`:''}
+  <button class="btn mint wide" id="shNext">${qi===Q.length-1?'לתוצאות 🏆':'ממשיכים ←'}</button></div>`;
+  sh.innerHTML=html;$('shSay').onclick=()=>say(cap);if($('shAns'))$('shAns').onclick=()=>say(q.a);$('shNext').onclick=nextQ;setTimeout(()=>say(cap),400);}
+ else{const sc=sceneForPicked(q,v);let extra='';
+  if(attempts>=2&&q.t==='type')extra=` האות הראשונה היא <b class="ltr">${esc(q.a[0])}</b>.`;
+  if(attempts>=2&&q.t==='build')extra=` המילה הראשונה היא <b class="ltr">${esc(q.a.split(' ')[0])}</b>.`;
+  html=`<div class="sheet-card bad"><div class="sh-head"><span class="sh-emoji">🦋</span><div><b>${attempts===1?'אופס, כמעט!':'עוד ניסיון קטן!'}</b><small>ככה נראית הבחירה שלך. היא מתאימה לשאלה?</small></div></div>
+  <div class="sh-pic small">${sc.svg}</div><p class="sh-why">💡 ${esc(gentleHint(q,attempts))}${extra}</p>
+  <div class="sh-row"><button class="btn sun" id="shRetry">נסי שוב 💪</button>${attempts>=3&&(q.t==='type'||q.t==='build')?'<button class="btn ghost" id="shShow">הראי לי</button>':''}</div></div>`;
+  sh.innerHTML=html;$('shRetry').onclick=()=>{closeSheet();sfx.tap();if($('tin')){$('tin').focus();$('tin').select();}};
+  if($('shShow'))$('shShow').onclick=()=>{answered=true;combo=0;if($('tin'))$('tin').disabled=true;openSheet(false,q,v,true);};}
+ document.body.classList.add('sheet-open');requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.add('open')));}
+function closeSheet(){const sh=$('sheet');sh.classList.remove('open');document.body.classList.remove('sheet-open');}
+function nextQ(){if(!answered)return;answered=false;sfx.tap();qi++;if(qi>=Q.length)finishQuiz();else{renderQ();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});}}
+$('quizX').addEventListener('click',()=>{if(qmode==='lesson'&&unit)openUnit(unit.id,'quiz');else home();});
+$('sayQ').addEventListener('click',()=>{const q=Q[qi];if(q)say(q.story?q.story+' '+q.q:q.q);});
+
+function finishQuiz(){closeSheet();setProgress(1);const n=Q.length;const pct=Math.round((firstTry+(score-firstTry)*.5)/n*100);const r=rate(pct);
+ const earned=qmode==='exam'?Math.round(firstTry/2)+(r===3?5:0):firstTry+(r===3?3:0);
+ let newBest=false;if(qmode==='exam'){newBest=pct>state.exam;state.exam=Math.max(state.exam,pct);}else{const s=us(unit.id);newBest=pct>s.best;s.best=Math.max(s.best,pct);}save();
+ const icon=r===3?'👑':r===2?'🏆':'🌷';const title=r===3?'כוכבת על!':r===2?'עבודה מדהימה!':'איזה יופי שהתאמנת!';
+ const nextU=qmode==='lesson'?units[units.indexOf(unit)+1]:null;
+ $('finBox').innerHTML=`<div class="fbig">${icon}</div><h2>${title}</h2>
+ <div class="fstars">${[0,1,2].map(j=>`<span class="${j<r?'on':''}" style="animation-delay:${.3+j*.25}s">★</span>`).join('')}</div>
+ <div class="earn"><span class="ltr">+${earned} ⭐</span></div>
+ <div class="fstats"><span class="pill">✅ ${firstTry}/${n} מהניסיון הראשון</span>${bestCombo>=2?`<span class="pill">🔥 רצף של ${bestCombo}</span>`:''}${newBest?'<span class="pill">🎖️ שיא חדש!</span>':''}</div>
+ ${missed.length?`<div class="review"><b>🌸 כדאי לחזור על אלה:</b>${missed.slice(0,5).map(m=>`<p>${esc(m.q)} <span>${esc(m.a)}</span></p>`).join('')}</div>`:''}
+ <div class="frow">${nextU&&r>=2?`<button class="btn pink" id="fNextU">לתחנה הבאה ${nextU.emoji}</button>`:''}<button class="btn ${nextU&&r>=2?'ghost':'pink'}" id="fAgain">${qmode==='exam'?'מבחן חדש 🏰':'עוד סיבוב 🔁'}</button><button class="btn ghost" id="fHome">לעיר 🏡</button></div>`;
+ show('finish');sfx.win();if(r>=2)confetti(r===3?60:36);setTimeout(()=>addStars(earned),900);
+ if($('fNextU'))$('fNextU').onclick=()=>openUnit(nextU.id);$('fAgain').onclick=()=>qmode==='exam'?startExam():startQuiz(unit.q,false);$('fHome').onclick=home;}
+
+/* ---------- speed game ---------- */
+let sp=null;
+function startSpeed(){const seen=new Set();const pool=units.flatMap(u=>u.v).filter(([en])=>{const k=en.toLowerCase();if(seen.has(k))return false;seen.add(k);return true;});
+ sp={pool,pts:0,combo:0,end:Date.now()+60000,last:''};$('spGame').hidden=false;$('spEnd').hidden=true;$('spPts').textContent='⚡ 0';show('speed');nextSpeed();speedTimer=setInterval(tickSpeed,100);}
+function tickSpeed(){const left=Math.max(0,sp.end-Date.now());$('spBar').style.width=(left/600)+'%';$('spTime').textContent='⏱️ '+Math.ceil(left/1000);if(left<=0)endSpeed();}
+function nextSpeed(){let item;do{item=sp.pool[Math.floor(Math.random()*sp.pool.length)];}while(item[0]===sp.last&&sp.pool.length>1);sp.last=item[0];const [en,he]=item;
+ const wrong=shuffle([...new Set(sp.pool.filter(p=>p[1]!==he).map(p=>p[1]))]).slice(0,3);const opts=shuffle([he,...wrong]);sp.lock=false;
+ $('spWord').textContent=en;say(en);$('spOpts').innerHTML=opts.map(o=>`<button class="sp-opt" data-v="${esc(o)}">${esc(o)}</button>`).join('');
+ $('spOpts').onclick=e=>{const b=e.target.closest('.sp-opt');if(!b||sp.lock||!speedTimer)return;sp.lock=true;
+  if(b.dataset.v===he){sp.combo++;sp.pts+=sp.combo>=3?2:1;b.classList.add('ok');sfx.coin();$('spPts').textContent='⚡ '+sp.pts+(sp.combo>=3?' 🔥':'');bump($('spPts'));setTimeout(nextSpeed,260);}
+  else{sp.combo=0;b.classList.add('no');sfx.bad();$('spOpts').querySelectorAll('.sp-opt').forEach(x=>{if(x.dataset.v===he)x.classList.add('ok');});$('spPts').textContent='⚡ '+sp.pts;setTimeout(nextSpeed,800);}};}
+function endSpeed(){clearInterval(speedTimer);speedTimer=null;const earned=Math.floor(sp.pts/3);const best=sp.pts>state.speed;state.speed=Math.max(state.speed,sp.pts);save();
+ $('spGame').hidden=true;$('spEnd').hidden=false;
+ $('spEnd').innerHTML=`<div class="finish"><div class="fbig">${best?'🏅':'⚡'}</div><h2>${sp.pts} נקודות!</h2><p>${best?'שיא חדש! 🎉':`השיא שלך: ${state.speed}`}</p><div class="earn"><span class="ltr">+${earned} ⭐</span></div><div class="frow"><button class="btn sun" id="spAgain">עוד פעם ⚡</button><button class="btn ghost" id="spHome">לעיר 🏡</button></div></div>`;
+ sfx.win();if(best&&sp.pts>0)confetti(40);setTimeout(()=>addStars(earned),700);$('spAgain').onclick=startSpeed;$('spHome').onclick=home;}
+$('speedX').addEventListener('click',home);
+
+/* ---------- stickers ---------- */
+function openShop(){renderShop();show('shop');}
+function renderShop(){$('shopStars').textContent='⭐ '+state.stars;$('sgrid').innerHTML=STICKERS.map(([e,n,c],i)=>{const own=state.stickers.includes(e);const can=!own&&state.stars>=c;return `<button class="stk ${own?'own':''} ${can?'can':''}" data-i="${i}" aria-label="${n}"><span class="se">${e}</span><b>${n}</b><small>${own?'שלי! 🔊':'⭐ '+c}</small></button>`;}).join('');}
+$('sgrid').addEventListener('click',e=>{const b=e.target.closest('.stk');if(!b)return;const [em,n,c]=STICKERS[+b.dataset.i];
+ if(state.stickers.includes(em)){say(n);bump(b);return;}
+ if(state.stars<c){sfx.bad();b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');toast(`עוד ${c-state.stars} כוכבים וזה שלך!`);return;}
+ state.stars-=c;state.stickers.push(em);save();updateTop();renderShop();sfx.win();confetti(40);say(n);toast(`מדבקה חדשה: ${n}! אפשר לבחור אותה כדמות בפרופיל`);});
+
+/* ---------- settings ---------- */
+let setPick='';
+function openSettings(){setPick=state.avatar||AVATARS[0];$('setName').value=state.name||'';$('setAv').innerHTML=avButtons([...AVATARS,...state.stickers.filter(s=>!AVATARS.includes(s))],setPick);$('setSound').textContent=state.sound?'🔊 צלילים: פועלים':'🔇 צלילים: כבויים';$('bkBox').hidden=true;$('bkBox').value='';$('settings').hidden=false;}
+$('setAv').addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(!b)return;setPick=b.dataset.av;sfx.tap();$('setAv').querySelectorAll('.av').forEach(x=>x.classList.toggle('on',x===b));});
+$('setSound').addEventListener('click',()=>{state.sound=!state.sound;save();updateTop();$('setSound').textContent=state.sound?'🔊 צלילים: פועלים':'🔇 צלילים: כבויים';sfx.tap();});
+$('setSave').addEventListener('click',()=>{state.name=$('setName').value.trim();state.avatar=setPick;save();$('settings').hidden=true;home();});
+$('setReset').addEventListener('click',()=>{if(confirm('למחוק את כל הכוכבים, המדבקות וההתקדמות במכשיר הזה?')){const keepSound=state.sound;state={name:'',avatar:'',stars:0,earned:0,u:{},exam:0,speed:0,stickers:[],sound:keepSound,migrated:true};save();$('settings').hidden=true;updateTop();renderWelcome();show('welcome');}});
+$('settings').addEventListener('click',e=>{if(e.target===$('settings'))$('settings').hidden=true;});
+$('setBackup').addEventListener('click',async()=>{const code='MT1:'+btoa(unescape(encodeURIComponent(JSON.stringify(state))));const box=$('bkBox');box.hidden=false;box.value=code;box.select();try{await navigator.clipboard.writeText(code);toast('הקוד הועתק. כדאי לשמור אותו בפתקים');}catch(e){toast('סמנו והעתיקו את הקוד מהתיבה');}});
+$('setRestore').addEventListener('click',()=>{const box=$('bkBox');const v=box.value.trim();if(box.hidden||!v.startsWith('MT1:')){box.hidden=false;box.value='';box.placeholder='הדביקו כאן את קוד הגיבוי ולחצו שוב על שחזור';box.focus();return;}try{const s=JSON.parse(decodeURIComponent(escape(atob(v.slice(4)))));if(!s||typeof s!=='object'||typeof s.stars!=='number')throw 0;state={...state,...s,migrated:true};save();$('settings').hidden=true;toast('ההתקדמות שוחזרה 🎉');home();}catch(e){toast('הקוד לא תקין, נסו להעתיק אותו שוב');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('settings').hidden=true;if(e.key==='Enter'&&$('shNext')&&$('sheet').classList.contains('open')){e.preventDefault();$('shNext').click();}});
+
+/* ---------- wiring ---------- */
+$('meBtn').addEventListener('click',openSettings);
+$('shopChip').addEventListener('click',()=>{sfx.tap();openShop();});
+$('soundBtn').addEventListener('click',()=>{state.sound=!state.sound;save();updateTop();sfx.tap();});
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',home));
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch(e){}
+save();updateTop();
+if(state.avatar)home();else{renderWelcome();show('welcome');}
+})();
+</script>
+</body>
+</html>
