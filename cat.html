@@ -272,12 +272,17 @@ h3.sec{font-size:22px;margin:22px 0 8px;font-weight:800}
 .chip .num{position:absolute;top:-10px;left:-8px;min-width:28px;height:28px;border-radius:50%;background:var(--grape);color:#fff;font:700 16px/28px var(--f-num);text-align:center}
 .chip .num:empty{display:none}
 .flags{direction:ltr;gap:10px}
-.flag{width:auto;min-width:96px;min-height:104px;-webkit-clip-path:none;clip-path:none;border-radius:18px;padding:8px 10px 10px;box-shadow:0 5px 0 rgba(36,33,74,.18);justify-content:flex-start;gap:5px}
+.flag{position:relative;width:auto;min-width:96px;min-height:104px;-webkit-clip-path:none;clip-path:none;border-radius:18px;padding:8px 10px 10px;box-shadow:0 5px 0 rgba(36,33,74,.18);justify-content:flex-start;gap:5px}
 .flag .en{font-size:20px;font-weight:700;color:var(--ink)}
 .flag .osay{width:32px;height:32px;font-size:14px;background:rgba(255,255,255,.75)}
 .flag.sel{transform:translateY(4px);box-shadow:0 1px 0 rgba(36,33,74,.18),inset 0 0 0 4px var(--ink)}
 .flag.wrongsel{box-shadow:inset 0 0 0 4px var(--coral)}
 .flag.reveal{box-shadow:inset 0 0 0 4px var(--ok)}
+.flag.reveal:not(.sel){animation:flagPulse 1.2s ease-in-out infinite}
+@keyframes flagPulse{50%{box-shadow:inset 0 0 0 4px var(--ok),0 0 0 6px rgba(23,178,106,.35)}}
+.flag.sel::after{content:'✓';position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;font-size:16px;line-height:26px;text-align:center}
+.flag.sel.reveal .ll{box-shadow:0 0 0 4px var(--ink)}
+.flag.wrongsel::after{background:var(--coral)}
 .secret{display:inline-block;background:var(--sun);border-radius:12px;padding:0 12px;font-size:1.25em;letter-spacing:.12em}
 .scene{width:100%;max-width:330px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:18px}
 .opt.pic .scene{max-width:230px;box-shadow:none}
@@ -315,6 +320,7 @@ h3.sec{font-size:22px;margin:22px 0 8px;font-weight:800}
 .wait i{display:block;height:100%;background:var(--sunD);transform-origin:right center;animation:waitbar linear both}
 @keyframes waitbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .note0{margin-top:6px;font-size:.9em;color:var(--soft)}
+.ver{margin-top:4px;font-size:12px;color:var(--soft);opacity:.7}
 .plink{margin-top:12px;font-weight:700;color:var(--soft);text-decoration:underline;font-size:16px;padding:8px 12px}
 .verdict{background:#e9f4ff;border-radius:16px;padding:12px 16px;font-weight:700;font-size:19px;margin:8px 0 14px}
 .rtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -368,6 +374,7 @@ h3.sec{font-size:22px;margin:22px 0 8px;font-weight:800}
       </div>
       <div class="wallet" id="homeWallet"></div>
       <div><button class="plink" id="goParents" type="button">👨‍👩‍👧 להורים: לומדת או מנחשת?</button></div>
+      <div class="ver">גרסה 2</div>
     </div></div>
   </section>
 
@@ -1560,8 +1567,8 @@ function wrong(msg){
     if(QS.stepMiss>=2){QS.revealed=true;$$('#qAns .opt').forEach(b=>{if(b.dataset.ok==='1')b.classList.add('reveal');});emoji='🧐';html=`${msg?msg+'<br>':''}<b>התשובה מסומנת בירוק. לחצי עליה.</b>`;ms=3500;}
     else html=(msg||'נסי שוב!')+tip;
   }else if(QS.mistakes>=2){
-    if(!QS.revealed){QS.revealed=true;if(q.type==='mc')$$('#qAns .opt').forEach(b=>{if(b.dataset.ok==='1')b.classList.add('reveal');});if(q.type==='multi')$$('#qAns [data-good="1"]').forEach(b=>b.classList.add('reveal'));}
-    const tail=q.type==='mc'?'<br><b>התשובה הנכונה מסומנת בירוק. לחצי עליה.</b>':q.type==='multi'?'<br><b>המילים הנכונות מסומנות. בחרי אותן ולחצי "בדיקה".</b>':q.type==='spell'?'<br><b>עכשיו בני את המילה ולחצי "בדיקה".</b>':q.type==='order'?'<br><b>לחצי לפי הסדר הזה, ואז "בדיקה".</b>':'';
+    if(!QS.revealed){QS.revealed=true;if(q.type==='mc')$$('#qAns .opt').forEach(b=>{if(b.dataset.ok==='1')b.classList.add('reveal');});if(q.type==='multi'){$$('#qAns .flag').forEach(b=>b.classList.remove('sel','wrongsel'));$$('#qAns [data-good="1"]').forEach(b=>b.classList.add('reveal'));}}
+    const tail=q.type==='mc'?'<br><b>התשובה הנכונה מסומנת בירוק. לחצי עליה.</b>':q.type==='multi'?'<br><b>המילים הנכונות מסומנות בירוק. לחצי על כל אחת מהן (יופיע עליה ✓), ואז "בדיקה".</b>':q.type==='spell'?'<br><b>עכשיו בני את המילה ולחצי "בדיקה".</b>':q.type==='order'?'<br><b>לחצי לפי הסדר הזה, ואז "בדיקה".</b>':'';
     emoji='🧐';html=`${msg?msg+'<br>':''}<b>התשובה:</b> ${q.reveal||q.explain}${tail}`;ms=3500;
   }else html=(msg||'נסי שוב!')+tip;
   if(rush){ms=6000;html='<b>רגע, לאט לאט 🐱</b> נראה שאת לוחצת מהר בלי לבדוק. קודם מקשיבים 🔊 או קוראים, ורק אז בוחרים.<br>'+html;}
