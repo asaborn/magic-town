@@ -112,7 +112,7 @@ canvas{display:block}
 .full{background:#dcf5e6;border-radius:20px;padding:14px;margin-top:12px}
 .full .en{display:block;font-size:25px;line-height:1.35}
 .full .he{display:block;font-size:19px;font-weight:700;margin-top:4px}
-.big3{font-size:52px;line-height:1.1;letter-spacing:4px}
+.full .big3{font-size:52px;line-height:1.1;letter-spacing:4px}
 .lv{display:flex;align-items:center;gap:14px;width:100%;text-align:right;background:#fff;border-radius:20px;padding:12px 16px;margin-top:10px;box-shadow:0 4px 0 var(--line)}
 .lv b{display:block;font-size:20px;line-height:1.25}
 .lv span{flex:1;min-width:0;color:var(--soft);font-size:16px}
@@ -551,7 +551,8 @@ function others(t,mode,n,trap){
   };
   if(trap)shuffle((TRAPS[t.k]||[]).slice()).slice(0,2).forEach(k=>add(WK[k]));
   shuffle(W.filter(c=>c.cat===t.cat)).slice(0,trap?n:Math.ceil(n/2)).forEach(add);
-  shuffle(W.slice()).forEach(add);
+  const any=shuffle(W.slice());if(mode==='enp')any.filter(hasPic).forEach(add);
+  any.forEach(add);
   return out;
 }
 
@@ -803,7 +804,7 @@ function drawSnake(g,P,w,sk,o){
     let i=0;const cut=L-taper;g.strokeStyle=col;g.lineWidth=w*k+extra;g.beginPath();g.moveTo(P[0].x+dx,P[0].y+dy);
     while(i<n-1&&D[i+1]<=cut){i++;g.lineTo(P[i].x+dx,P[i].y+dy);}
     const e=at(Math.max(0,cut));g.lineTo(e.x+dx,e.y+dy);g.stroke();
-    let q=e;for(let j=1;j<=10;j++){const d=cut+taper*j/10,b=at(d);g.lineWidth=w*k*wAt(d)+extra;g.beginPath();g.moveTo(q.x+dx,q.y+dy);g.lineTo(b.x+dx,b.y+dy);g.stroke();q=b;}
+    let q=e;for(let j=1;j<=24;j++){const d=cut+taper*j/24,b=at(d);g.lineWidth=w*k*wAt(d)+extra;g.beginPath();g.moveTo(q.x+dx,q.y+dy);g.lineTo(b.x+dx,b.y+dy);g.stroke();q=b;}
   };
   pass(w*.2,'rgba(10,45,28,.2)',1,0,w*.16);
   pass(w*.2,sk.d,1,0,0);pass(0,sk.a,1,0,0);
@@ -1009,7 +1010,7 @@ function nextQ(){
   else shuffle(q.opts.slice()).forEach(o=>{if(!addBub(o)&&o.ok){G.bub=[];addBub(o);}});
   $('#qGloss').textContent='';paintQ();
   const first=!G.eaten&&!G.done&&!G.asked;G.asked=true;
-  if(q.wait||first||G.mode!=='run')setMode('wait');
+  if(q.wait||first||coachNow||G.mode!=='run')setMode('wait');
   if(q.sayNow)say(q.say);else if(q.seq&&!q.letters)say(q.say,true);
 }
 /* letters or words in order: the next one is always on the board, with a few of the later ones and wrong ones */
@@ -1080,7 +1081,7 @@ function step(){
   const at=G.cells.findIndex((c,i)=>i<n-(G.grow>0?0:1)&&c.x===to.x&&c.y===to.y);
   if(at>0){bite(at);return;}
   G.cells.unshift(to);
-  if(G.grow>0){G.grow--;G.tail=G.cells[n];}else G.tail=G.cells.pop();
+  if(G.grow>0){G.grow--;G.tail=G.cells[n];$('#lenS').textContent='🐍 '+G.cells.length;}else G.tail=G.cells.pop();
   G.p=0;
   if(G.cells.length>G.maxLen)G.maxLen=G.cells.length;
   const b=G.bub.find(b=>to.x>=b.x&&to.x<b.x+b.w&&to.y>=b.y&&to.y<b.y+b.h);if(b)eat(b);
